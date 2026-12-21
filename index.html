@@ -64,6 +64,7 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -125,7 +126,9 @@
       position: fixed;
       top: 0;
       left: 50%;
-      transform: translate(-50%, -100%);
+      transform: translate(-50%, -120%);
+      opacity: 0;
+      visibility: hidden;
       z-index: 1200;
       background: var(--primary);
       color: #fff;
@@ -133,8 +136,14 @@
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 0 0 12px 12px;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
       pointer-events: none;
+    }
+
+    .pull-indicator.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
     }
 
     .app-header {
@@ -1418,7 +1427,9 @@
       position: fixed;
       left: 50%;
       bottom: 24px;
-      transform: translate(-50%, 100px);
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      visibility: hidden;
       z-index: 900;
       background: #0f172a;
       color: #ffffff;
@@ -1427,11 +1438,19 @@
       font-size: 0.82rem;
       font-weight: 600;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
       pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100% - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .toast.show { transform: translate(-50%, 0); }
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
 
     .back-to-top {
       position: fixed;
@@ -1469,7 +1488,7 @@
       .mobile-bottom-nav { display: flex; }
       .audio-mini-bar { bottom: calc(82px + env(safe-area-inset-bottom)); }
       .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom)); right: 14px; }
-      .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
       .modal-overlay { align-items: flex-end; padding: 0; }
       .modal-box { border-radius: 22px 22px 0 0; max-height: 90vh; }
       .sheet-handle { display: block; }
@@ -2206,23 +2225,10 @@
     /* =========================================================================
        7. LIVE NEWS FETCHING (REAL-PHOTO RSS + GOOGLE NEWS FALLBACK + WIKI ENRICH)
        ========================================================================= */
-    function buildRssUrl() {
+    function buildGoogleFallbackRssUrl() {
       const lang = getCurrentLangObj();
       const extra = lang.queryExtra ? ` ${lang.queryExtra}` : "";
       let q = state.searchQuery.trim();
-
-      // Use real photo-rich publisher RSS feeds for standard categories when not searching
-      if (!q && state.activeTab !== "local" && state.activeCategory !== "local") {
-        let targetCat = state.activeCategory;
-        if (targetCat === "foryou") {
-          targetCat = Object.entries(state.categoryPrefs).sort((a, b) => b[1] - a[1])[0]?.[0] || "all";
-        }
-        const langFeeds = PHOTO_RSS_FEEDS[state.language];
-        if (langFeeds && langFeeds[targetCat] && !(targetCat === "sports" && state.activeSport !== "all")) {
-          return langFeeds[targetCat];
-        }
-      }
-
       if (!q) {
         if (state.activeTab === "local" || state.activeCategory === "local") {
           q = `${state.city} India news`;
@@ -2238,11 +2244,26 @@
           q = cObj?.query || "";
         }
       }
-
       if (!q && !extra) {
         return `https://news.google.com/rss?hl=${lang.hl}&gl=${lang.gl}&ceid=${lang.ceid}`;
       }
       return `https://news.google.com/rss/search?q=${encodeURIComponent((q + extra).trim())}&hl=${lang.hl}&gl=${lang.gl}&ceid=${lang.ceid}`;
+    }
+
+    function buildRssUrl() {
+      const q = state.searchQuery.trim();
+      // Use real photo-rich publisher RSS feeds for standard categories when not searching
+      if (!q && state.activeTab !== "local" && state.activeCategory !== "local") {
+        let targetCat = state.activeCategory;
+        if (targetCat === "foryou") {
+          targetCat = Object.entries(state.categoryPrefs).sort((a, b) => b[1] - a[1])[0]?.[0] || "all";
+        }
+        const langFeeds = PHOTO_RSS_FEEDS[state.language];
+        if (langFeeds && langFeeds[targetCat] && !(targetCat === "sports" && state.activeSport !== "all")) {
+          return langFeeds[targetCat];
+        }
+      }
+      return buildGoogleFallbackRssUrl();
     }
 
     function extractRealImage(item) {
@@ -2292,6 +2313,13 @@
       }
     }
 
+    async function fetchRssViaProxy(rssUrl, force = false) {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const res = await fetch(apiUrl, { cache: force ? "no-store" : "default" });
+      if (!res.ok) throw new Error("RSS fetch failed");
+      return res.json();
+    }
+
     async function fetchNews(force = false) {
       updateViewControls();
       if (state.activeTab === "livetv") {
@@ -2333,15 +2361,22 @@
       }
 
       try {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(apiUrl);
-        const data = await res.json();
+        let activeUrl = rssUrl;
+        let data = await fetchRssViaProxy(activeUrl, force);
+        if (data.status !== "ok" || !Array.isArray(data.items) || !data.items.length) {
+          const fallbackUrl = buildGoogleFallbackRssUrl();
+          if (fallbackUrl !== activeUrl) {
+            activeUrl = fallbackUrl;
+            data = await fetchRssViaProxy(activeUrl, force);
+          }
+        }
+
         if (data.status === "ok" && Array.isArray(data.items) && data.items.length) {
           const feedSourceName = data.feed?.title ? data.feed.title.split("|")[0].split("-")[0].trim() : "Newsora Wire";
           const parsed = data.items.slice(0, 18).map((item, i) => {
             const parts = String(item.title || "").split(" - ");
-            const source = (rssUrl.includes("news.google.com") && parts.length > 1) ? parts.pop().trim() : (item.author || feedSourceName);
-            const cleanTitle = (rssUrl.includes("news.google.com") ? parts.join(" - ").trim() : item.title) || item.title;
+            const source = (activeUrl.includes("news.google.com") && parts.length > 1) ? parts.pop().trim() : (item.author || feedSourceName);
+            const cleanTitle = (activeUrl.includes("news.google.com") ? parts.join(" - ").trim() : item.title) || item.title;
             const realImg = extractRealImage(item);
             return {
               title: cleanTitle,
@@ -2363,11 +2398,20 @@
           renderTopFiveBottom(state.articles);
           renderBreakingTicker(state.articles);
           enrichMissingImages(state.articles);
-        } else if (!state.articles.length) {
+          if (force) showToast("Headlines updated ✅");
+        } else if (state.articles.length) {
+          renderNewsGrid(state.articles);
+          renderTopFiveBottom(state.articles);
+          if (force) showToast("Showing latest available headlines");
+        } else {
           newsGridEl.innerHTML = `<div class="hub-panel" style="grid-column:1/-1;text-align:center;">No stories found right now. Try refreshing or switching category!</div>`;
         }
       } catch (e) {
-        if (!state.articles.length) {
+        if (state.articles.length) {
+          renderNewsGrid(state.articles);
+          renderTopFiveBottom(state.articles);
+          if (force) showToast("Could not reach live feed — showing saved headlines");
+        } else {
           newsGridEl.innerHTML = `<div class="hub-panel" style="grid-column:1/-1;text-align:center;">Unable to load live feed right now. Check your connection and tap Refresh.</div>`;
         }
       }
@@ -3255,7 +3299,11 @@
         layoutToggleBtn.textContent = state.compactView ? "▦ Cards" : "▤ Compact";
         renderNewsGrid();
       });
-      refreshBtn.addEventListener("click", () => { triggerHaptic(12); fetchNews(true); showToast("Refreshing headlines..."); });
+      refreshBtn.addEventListener("click", () => {
+        triggerHaptic(12);
+        showToast("Refreshing headlines...");
+        fetchNews(true);
+      });
 
       // Search & Trending
       let searchTimer;
@@ -3314,22 +3362,33 @@
 
       backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-      // Pull-to-Refresh Touch Gesture
+      // Pull-to-Refresh Touch Gesture (cleanly cancels & hides on release/cancel)
       let startY = 0, pulling = false;
+      const resetPull = () => {
+        pulling = false;
+        pullIndicatorEl.classList.remove("visible");
+      };
       window.addEventListener("touchstart", (e) => {
-        if (window.scrollY === 0) { startY = e.touches[0].clientY; pulling = true; }
+        if (window.scrollY === 0 && !document.querySelector(".modal-overlay.open")) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+        }
       }, { passive: true });
       window.addEventListener("touchmove", (e) => {
         if (!pulling) return;
         const dist = e.touches[0].clientY - startY;
-        if (dist > 60) pullIndicatorEl.style.transform = "translate(-50%, 0)";
+        pullIndicatorEl.classList.toggle("visible", dist > 60);
       }, { passive: true });
+      window.addEventListener("touchcancel", resetPull, { passive: true });
       window.addEventListener("touchend", (e) => {
         if (!pulling) return;
-        pulling = false;
         const dist = (e.changedTouches[0]?.clientY || 0) - startY;
-        pullIndicatorEl.style.transform = "translate(-50%, -100%)";
-        if (dist > 75) { fetchNews(true); showToast("Refreshing headlines..."); }
+        resetPull();
+        if (dist > 75) {
+          triggerHaptic(12);
+          showToast("Refreshing headlines...");
+          fetchNews(true);
+        }
       });
     }
 
