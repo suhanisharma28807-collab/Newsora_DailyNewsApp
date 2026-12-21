@@ -705,8 +705,10 @@
     }
 
     .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .quiz-opt.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
     .quiz-opt.correct { background: rgba(22, 163, 74, 0.16); border-color: #16a34a; color: #15803d; }
     .quiz-opt.wrong { background: rgba(220, 38, 38, 0.14); border-color: #dc2626; color: #b91c1c; }
+    .quiz-opt:disabled { cursor: default; }
 
     /* Live TV Full Page */
     .tv-grid {
@@ -1905,7 +1907,22 @@
       { q: "Who regulates the Repo Rate and monetary policy in India?", opts: ["SEBI", "NITI Aayog", "Reserve Bank of India (RBI)", "Finance Commission"], ans: 2, exp: "The RBI's Monetary Policy Committee (MPC) sets the Repo Rate to manage inflation and growth." },
       { q: "How many languages are currently listed in the Eighth Schedule of the Indian Constitution?", opts: ["14", "18", "22", "24"], ans: 2, exp: "The Eighth Schedule recognizes 22 official Indian languages—all supported inside Newsora!" },
       { q: "What does 'UPI' stand for in India's digital payments ecosystem?", opts: ["Unified Payments Interface", "Universal Payment Index", "Union Pay India", "Unified Portal Integration"], ans: 0, exp: "UPI (Unified Payments Interface) was developed by NPCI for instant inter-bank mobile transfers." },
-      { q: "Which Article of the Indian Constitution deals with the Right to Equality?", opts: ["Article 14", "Article 21", "Article 32", "Article 370"], ans: 0, exp: "Article 14 guarantees equality before the law and equal protection of the laws within India." }
+      { q: "Which Article of the Indian Constitution deals with the Right to Equality?", opts: ["Article 14", "Article 21", "Article 32", "Article 370"], ans: 0, exp: "Article 14 guarantees equality before the law and equal protection of the laws within India." },
+      { q: "Which mission is India's first dedicated solar observatory studying the Sun?", opts: ["Mangalyaan", "Aditya-L1", "XPoSat", "NISAR"], ans: 1, exp: "Aditya-L1 was launched by ISRO to study the solar corona and solar winds from the Sun-Earth L1 point." },
+      { q: "Which city is known as the 'Silicon Valley of India'?", opts: ["Hyderabad", "Pune", "Bengaluru", "Chennai"], ans: 2, exp: "Bengaluru is India's leading IT and startup hub, widely called the Silicon Valley of India." },
+      { q: "Who is known as the 'Father of the Indian Constitution'?", opts: ["Mahatma Gandhi", "Dr. B. R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 1, exp: "Dr. B. R. Ambedkar chaired the Drafting Committee of the Constituent Assembly of India." },
+      { q: "Which river is the longest river flowing entirely within India?", opts: ["Ganga", "Godavari", "Yamuna", "Brahmaputra"], ans: 1, exp: "The Godavari (about 1,465 km) is the longest river that originates and flows entirely within India." },
+      { q: "What is the headquarters of the Indian Space Research Organisation (ISRO)?", opts: ["Sriharikota", "Thiruvananthapuram", "Bengaluru", "Ahmedabad"], ans: 2, exp: "ISRO's headquarters (Antariksh Bhavan) is located in Bengaluru, Karnataka." },
+      { q: "Which body conducts the Civil Services Examination (IAS/IPS) in India?", opts: ["SSC", "UPSC", "NTA", "UGC"], ans: 1, exp: "The Union Public Service Commission (UPSC) conducts India's premier Civil Services Examination." },
+      { q: "Which vitamin is primarily produced when human skin is exposed to sunlight?", opts: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], ans: 3, exp: "Sunlight triggers Vitamin D synthesis in the skin, essential for bone health and immunity." },
+      { q: "The Goods and Services Tax (GST) was implemented across India in which year?", opts: ["2015", "2016", "2017", "2018"], ans: 2, exp: "GST came into effect on July 1, 2017, unifying indirect taxes under 'One Nation, One Tax'." },
+      { q: "Which Indian state has the longest coastline?", opts: ["Maharashtra", "Tamil Nadu", "Andhra Pradesh", "Gujarat"], ans: 3, exp: "Gujarat has India's longest coastline at roughly 1,600 km along the Arabian Sea." },
+      { q: "Which gas makes up the largest percentage of Earth's atmosphere?", opts: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], ans: 2, exp: "Nitrogen accounts for about 78% of Earth's atmosphere, followed by Oxygen at ~21%." },
+      { q: "Where is the International Court of Justice (ICJ) headquartered?", opts: ["Geneva", "New York", "The Hague", "Vienna"], ans: 2, exp: "The ICJ is located at the Peace Palace in The Hague, Netherlands." },
+      { q: "In banking, what does 'KYC' stand for?", opts: ["Keep Your Cash", "Know Your Customer", "Key Yield Credit", "Know Your Currency"], ans: 1, exp: "KYC (Know Your Customer) is the identity verification process banks use to prevent fraud." },
+      { q: "Which Indian classical dance form originated in Kerala?", opts: ["Bharatanatyam", "Kathak", "Kathakali", "Kuchipudi"], ans: 2, exp: "Kathakali (along with Mohiniyattam) is a renowned classical dance-drama from Kerala." },
+      { q: "What is the minimum age to become a member of the Lok Sabha in India?", opts: ["21 years", "25 years", "30 years", "35 years"], ans: 1, exp: "A citizen of India must be at least 25 years old to contest elections for the Lok Sabha." },
+      { q: "Which planet in our Solar System is known as the 'Red Planet'?", opts: ["Venus", "Mars", "Jupiter", "Saturn"], ans: 1, exp: "Mars appears reddish due to iron oxide (rust) covering much of its dusty surface." }
     ];
 
     const JARGON_GLOSSARY = {
@@ -1969,14 +1986,22 @@
       weatherData: null,
       readerFontSize: 16,
       deferredPrompt: null,
+      quizPhase: "start",
+      quizSet: [],
+      quizUsedIndices: [],
       quizIndex: 0,
+      quizSelectedOpt: null,
+      quizLocked: false,
       quizScore: 0,
-      quizAnswered: false,
+      quizRound: 0,
       fiveIndex: 0,
       audioQueue: [],
       audioIdx: 0,
       audioRate: 1,
-      audioPaused: false
+      audioPaused: false,
+      voices: [],
+      currentUtterance: null,
+      audioSessionId: 0
     };
 
     /* =========================================================================
@@ -2529,33 +2554,47 @@
     }
 
     function toggleSaveArticle(article) {
-      triggerHaptic(12);
-      const exists = state.savedArticles.findIndex((s) => s.link === article.link);
-      if (exists >= 0) {
-        state.savedArticles.splice(exists, 1);
+      if (!article) return;
+      triggerHaptic(10);
+      const idx = state.savedArticles.findIndex((s) => s.link === article.link);
+      if (idx >= 0) {
+        state.savedArticles.splice(idx, 1);
         showToast("Removed from Saved");
       } else {
         state.savedArticles.unshift(article);
-        showToast("Saved for later 🔖");
+        showToast("Saved for offline reading 🔖");
       }
       localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(state.savedArticles));
       savedCountBadgeEl.textContent = state.savedArticles.length;
-      if (state.activeTab === "saved") renderNewsGrid(state.savedArticles);
-      else renderNewsGrid(state.articles);
+      if (state.activeTab === "saved") {
+        feedTitleEl.textContent = `Saved Stories (${state.savedArticles.length})`;
+        renderNewsGrid(state.savedArticles);
+      } else {
+        renderNewsGrid(state.articles);
+      }
     }
 
     /* =========================================================================
-       9. DYNAMIC HUBS (SPORTS HUB, BUSINESS MARKETS, DAILY QUIZ, LIVE TV)
+       9. DYNAMIC HUBS (SPORTS HUB, LIVE MARKETS, DAILY QUIZ & LIVE TV)
        ========================================================================= */
     function renderDynamicHub() {
-      dynamicHubContainerEl.innerHTML = "";
-      if (state.activeCategory === "sports") renderSportsHub();
-      else if (state.activeCategory === "business") renderMarketsHub();
-      else if (state.activeCategory === "exams") renderQuizHub();
+      if (state.activeTab !== "feed") {
+        dynamicHubContainerEl.innerHTML = "";
+        return;
+      }
+      if (state.activeCategory === "sports") {
+        renderSportsHub();
+      } else if (state.activeCategory === "business") {
+        renderMarketsHub();
+      } else if (state.activeCategory === "exams") {
+        renderQuizHub();
+      } else {
+        dynamicHubContainerEl.innerHTML = "";
+      }
     }
 
     function renderSportsHub() {
-      const filteredMatches = CURATED_MATCHES.filter((m) => {
+      const matches = CURATED_MATCHES.filter((m) => {
         const sportOk = state.activeSport === "all" || m.sport === state.activeSport;
         const statusOk = state.sportFilter === "all" || m.status === state.sportFilter;
         return sportOk && statusOk;
@@ -2564,16 +2603,22 @@
       dynamicHubContainerEl.innerHTML = `
         <div class="hub-panel">
           <div class="hub-header">
-            <div class="hub-title">🏆 Sports Hub — Live Scores &amp; Upcoming Fixtures</div>
-            <div style="display:flex;gap:6px;">
-              ${["all", "live", "upcoming"].map((f) => `<button type="button" class="action-btn sport-status-btn ${state.sportFilter === f ? "five-btn" : ""}" data-status="${f}">${f === "all" ? "All" : f === "live" ? "🔴 Live" : "📅 Upcoming"}</button>`).join("")}
+            <div class="hub-title">🏆 Live Sports Hub &amp; Fixtures</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${["all", "live", "upcoming"].map((f) => `
+                <button type="button" class="action-btn sport-status-btn ${state.sportFilter === f ? "five-btn" : ""}" data-status="${f}">
+                  ${f === "all" ? "All" : f === "live" ? "🔴 Live" : "📅 Upcoming"}
+                </button>
+              `).join("")}
             </div>
           </div>
           <div class="sub-pills">
-            ${SPORTS_LIST.map((sp) => `<button type="button" class="cat-pill sport-cat-btn ${state.activeSport === sp.id ? "active" : ""}" data-sport="${sp.id}">${sp.label}</button>`).join("")}
+            ${SPORTS_LIST.map((sp) => `
+              <button type="button" class="cat-pill sport-pill-btn ${state.activeSport === sp.id ? "active" : ""}" data-sport="${sp.id}">${sp.label}</button>
+            `).join("")}
           </div>
           <div class="matches-grid">
-            ${filteredMatches.length ? filteredMatches.map((m) => `
+            ${matches.length ? matches.map((m) => `
               <div class="match-card">
                 <div class="match-top">
                   <span>${escapeHtml(m.league)}</span>
@@ -2583,38 +2628,41 @@
                 <div class="match-score">${escapeHtml(m.score)}</div>
                 <div class="match-meta">${escapeHtml(m.meta)}</div>
               </div>
-            `).join("") : `<div style="color:var(--text-muted);font-size:0.84rem;">No matches in this filter right now. Check the latest news below!</div>`}
+            `).join("") : `<div style="grid-column:1/-1;font-size:0.84rem;color:var(--text-muted);padding:8px 0;">No matches in this filter right now. Try switching to All!</div>`}
           </div>
         </div>
       `;
 
-      dynamicHubContainerEl.querySelectorAll(".sport-cat-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.activeSport = b.dataset.sport;
-          fetchNews();
-        });
-      });
       dynamicHubContainerEl.querySelectorAll(".sport-status-btn").forEach((b) => {
         b.addEventListener("click", () => {
           state.sportFilter = b.dataset.status;
           renderSportsHub();
         });
       });
+
+      dynamicHubContainerEl.querySelectorAll(".sport-pill-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.activeSport = b.dataset.sport;
+          renderSportsHub();
+          fetchNews();
+        });
+      });
     }
 
     function renderMarketsHub() {
       const markets = [
-        { name: "BSE SENSEX", val: "79,842.50", chg: "+0.64%", up: true },
-        { name: "NIFTY 50", val: "24,218.30", chg: "+0.58%", up: true },
-        { name: "USD / INR", val: "₹84.42", chg: "-0.08%", up: false },
-        { name: "GOLD (10g)", val: "₹77,650", chg: "+0.42%", up: true },
-        { name: "BITCOIN", val: "$96,420", chg: "+1.85%", up: true }
+        { name: "SENSEX", val: "79,486.32", chg: "+0.64%", up: true },
+        { name: "NIFTY 50", val: "24,148.20", chg: "+0.58%", up: true },
+        { name: "USD / INR", val: "₹84.38", chg: "-0.09%", up: false },
+        { name: "GOLD (10g)", val: "₹78,920", chg: "+0.42%", up: true },
+        { name: "BITCOIN", val: "$94,250", chg: "+1.85%", up: true }
       ];
+
       dynamicHubContainerEl.innerHTML = `
         <div class="hub-panel">
           <div class="hub-header">
-            <div class="hub-title">📈 Live Markets Snapshot</div>
-            <span style="font-size:0.75rem;color:var(--text-muted);">India &amp; Global Indicators</span>
+            <div class="hub-title">📈 Markets Snapshot</div>
+            <span style="font-size:0.74rem;color:var(--text-muted);">Indicative India &amp; Global Benchmarks</span>
           </div>
           <div class="markets-grid">
             ${markets.map((m) => `
@@ -2629,53 +2677,154 @@
       `;
     }
 
+    function startNewQuizRound() {
+      let available = DAILY_QUIZ_BANK.map((_, idx) => idx).filter((idx) => !state.quizUsedIndices.includes(idx));
+      if (available.length < 5) {
+        state.quizUsedIndices = [];
+        available = DAILY_QUIZ_BANK.map((_, idx) => idx);
+      }
+      // Fisher-Yates shuffle for a fresh set of 5 questions
+      for (let i = available.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [available[i], available[j]] = [available[j], available[i]];
+      }
+      const picked = available.slice(0, 5);
+      state.quizUsedIndices.push(...picked);
+      state.quizSet = picked.map((idx) => DAILY_QUIZ_BANK[idx]);
+      state.quizIndex = 0;
+      state.quizSelectedOpt = null;
+      state.quizLocked = false;
+      state.quizScore = 0;
+      state.quizRound++;
+      state.quizPhase = "active";
+      renderQuizHub();
+    }
+
     function renderQuizHub() {
-      const item = DAILY_QUIZ_BANK[state.quizIndex];
+      // Phase 1: Start Quiz Panel
+      if (state.quizPhase === "start") {
+        dynamicHubContainerEl.innerHTML = `
+          <div class="hub-panel" style="text-align:center;padding:24px 18px;">
+            <div style="font-size:2rem;margin-bottom:6px;">🎓</div>
+            <div class="hub-title" style="font-size:1.12rem;margin-bottom:6px;">Daily Current Affairs &amp; GK Quiz</div>
+            <p style="font-size:0.85rem;color:var(--text-muted);max-width:480px;margin:0 auto 14px;line-height:1.5;">
+              Test yourself with <strong>5 quick exam-ready questions</strong>. Pick an option, tap <strong>🔒 Lock Answer</strong> to check it, and submit after Question 5 to see your total score!
+            </p>
+            <button type="button" class="pill-btn primary" id="startQuizBtn" style="padding:10px 22px;font-size:0.88rem;">🚀 Start Quiz</button>
+          </div>
+        `;
+        document.getElementById("startQuizBtn").addEventListener("click", () => {
+          triggerHaptic(12);
+          startNewQuizRound();
+        });
+        return;
+      }
+
+      // Phase 3: Final Score Summary Panel
+      if (state.quizPhase === "result") {
+        const total = state.quizSet.length || 5;
+        const pct = Math.round((state.quizScore / total) * 100);
+        const emoji = state.quizScore === total ? "🏆" : state.quizScore >= 3 ? "🎉" : "📚";
+        const msg = state.quizScore === total
+          ? "Perfect score! You're exam-ready!"
+          : state.quizScore >= 3
+            ? "Great job! Keep sharpening your daily GK."
+            : "Good attempt! Try another round to boost your score.";
+
+        dynamicHubContainerEl.innerHTML = `
+          <div class="hub-panel" style="text-align:center;padding:24px 18px;">
+            <div style="font-size:2.3rem;margin-bottom:6px;">${emoji}</div>
+            <div class="hub-title" style="font-size:1.15rem;">Quiz Completed — Round #${state.quizRound}</div>
+            <div style="font-size:2rem;font-weight:800;color:var(--primary);margin:10px 0 4px;">${state.quizScore} / ${total}</div>
+            <div style="font-size:0.84rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;">Accuracy: ${pct}%</div>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">${msg}</p>
+            <button type="button" class="pill-btn primary" id="startNewQuizBtn" style="padding:10px 22px;font-size:0.86rem;">🔄 Start New Quiz</button>
+          </div>
+        `;
+        document.getElementById("startNewQuizBtn").addEventListener("click", () => {
+          triggerHaptic(12);
+          startNewQuizRound();
+        });
+        return;
+      }
+
+      // Phase 2: Active Quiz Panel (Select -> Lock Answer -> Next / Submit)
+      const item = state.quizSet[state.quizIndex];
+      const total = state.quizSet.length;
+      const isLast = state.quizIndex === total - 1;
+
       dynamicHubContainerEl.innerHTML = `
         <div class="hub-panel">
           <div class="hub-header">
-            <div class="hub-title">🎓 Daily Current Affairs Quiz (${state.quizIndex + 1}/${DAILY_QUIZ_BANK.length})</div>
-            <span class="note-tag">Score: ${state.quizScore}/${DAILY_QUIZ_BANK.length}</span>
+            <div class="hub-title">🎓 Quiz Round #${state.quizRound} • Question ${state.quizIndex + 1} of ${total}</div>
+            <span class="note-tag">${state.quizLocked ? `Score: ${state.quizScore}/${state.quizIndex + 1}` : `Locked: ${state.quizIndex}/${total}`}</span>
           </div>
-          <div style="font-size:0.95rem;font-weight:700;line-height:1.45;">${escapeHtml(item.q)}</div>
+          <div style="font-size:0.96rem;font-weight:700;line-height:1.45;">${escapeHtml(item.q)}</div>
           <div class="quiz-options">
-            ${item.opts.map((opt, idx) => `<button type="button" class="quiz-opt" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`).join("")}
+            ${item.opts.map((opt, idx) => {
+              let cls = "quiz-opt";
+              if (state.quizLocked) {
+                if (idx === item.ans) cls += " correct";
+                else if (idx === state.quizSelectedOpt) cls += " wrong";
+              } else if (idx === state.quizSelectedOpt) {
+                cls += " selected";
+              }
+              return `<button type="button" class="${cls}" data-opt="${idx}" ${state.quizLocked ? "disabled" : ""}>${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`;
+            }).join("")}
           </div>
-          <div id="quizFeedback" style="font-size:0.83rem;color:var(--text-muted);display:none;margin-top:6px;"></div>
-          <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-            <button type="button" class="pill-btn primary" id="quizNextBtn" style="display:none;">${state.quizIndex < DAILY_QUIZ_BANK.length - 1 ? "Next Question →" : "Restart Quiz ↻"}</button>
+          ${state.quizLocked ? `
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+              ${state.quizSelectedOpt === item.ans ? "✅ <strong>Correct!</strong>" : "❌ <strong>Incorrect.</strong>"} ${escapeHtml(item.exp)}
+            </div>
+          ` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <span style="font-size:0.76rem;color:var(--text-muted);">
+              ${state.quizLocked ? "Answer locked." : (state.quizSelectedOpt === null ? "Select an option, then lock your answer." : "Ready to lock your choice?")}
+            </span>
+            <div style="display:flex;gap:8px;">
+              ${!state.quizLocked ? `
+                <button type="button" class="pill-btn primary" id="quizLockBtn" ${state.quizSelectedOpt === null ? "disabled style='opacity:0.55;cursor:not-allowed;'" : ""}>🔒 Lock Answer</button>
+              ` : (isLast ? `
+                <button type="button" class="pill-btn primary" id="quizSubmitBtn">✅ Submit Quiz</button>
+              ` : `
+                <button type="button" class="pill-btn primary" id="quizNextBtn">Next Question →</button>
+              `)}
+            </div>
           </div>
         </div>
       `;
 
-      const opts = dynamicHubContainerEl.querySelectorAll(".quiz-opt");
-      const fb = document.getElementById("quizFeedback");
-      const nextBtn = document.getElementById("quizNextBtn");
-
-      opts.forEach((btn) => {
+      // Option selection (can change freely until locked)
+      dynamicHubContainerEl.querySelectorAll(".quiz-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (state.quizAnswered) return;
-          state.quizAnswered = true;
-          const chosen = Number(btn.dataset.opt);
-          opts.forEach((b) => (b.disabled = true));
-          if (chosen === item.ans) {
-            btn.classList.add("correct");
-            state.quizScore++;
-            fb.innerHTML = `✅ <strong>Correct!</strong> ${escapeHtml(item.exp)}`;
-          } else {
-            btn.classList.add("wrong");
-            opts[item.ans].classList.add("correct");
-            fb.innerHTML = `❌ <strong>Not quite.</strong> ${escapeHtml(item.exp)}`;
-          }
-          fb.style.display = "block";
-          nextBtn.style.display = "inline-flex";
+          if (state.quizLocked) return;
+          triggerHaptic(8);
+          state.quizSelectedOpt = Number(btn.dataset.opt);
+          renderQuizHub();
         });
       });
 
-      nextBtn.addEventListener("click", () => {
-        state.quizAnswered = false;
-        if (state.quizIndex < DAILY_QUIZ_BANK.length - 1) state.quizIndex++;
-        else { state.quizIndex = 0; state.quizScore = 0; }
+      // Lock Answer button
+      document.getElementById("quizLockBtn")?.addEventListener("click", () => {
+        if (state.quizSelectedOpt === null || state.quizLocked) return;
+        triggerHaptic(12);
+        state.quizLocked = true;
+        if (state.quizSelectedOpt === item.ans) state.quizScore++;
+        renderQuizHub();
+      });
+
+      // Next Question button (Q1–Q4)
+      document.getElementById("quizNextBtn")?.addEventListener("click", () => {
+        state.quizIndex++;
+        state.quizSelectedOpt = null;
+        state.quizLocked = false;
+        renderQuizHub();
+      });
+
+      // Submit Quiz button (after Q5 is locked)
+      document.getElementById("quizSubmitBtn")?.addEventListener("click", () => {
+        triggerHaptic(15);
+        state.quizPhase = "result";
         renderQuizHub();
       });
     }
@@ -2729,8 +2878,37 @@
     /* =========================================================================
        10. MANUAL AUDIO BRIEFING PLAYER (NEVER AUTO-STARTS) & ARTICLE READER MODAL
        ========================================================================= */
+    function preloadSpeechVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const load = () => {
+        try {
+          state.voices = window.speechSynthesis.getVoices() || [];
+        } catch (e) {}
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function pickFastVoice(targetLang) {
+      const voices = state.voices.length ? state.voices : (window.speechSynthesis?.getVoices?.() || []);
+      if (!voices.length) return null;
+      const norm = String(targetLang || "en-IN").toLowerCase();
+      const base = norm.split("-")[0];
+      // Prefer fast on-device (localService) voices so playback starts immediately without cloud buffering
+      return (
+        voices.find((v) => v.localService && v.lang.toLowerCase() === norm) ||
+        voices.find((v) => v.localService && v.lang.toLowerCase().startsWith(base)) ||
+        voices.find((v) => v.lang.toLowerCase() === norm) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith(base)) ||
+        voices.find((v) => v.localService) ||
+        null
+      );
+    }
+
     function stopAudioBriefing() {
+      state.audioSessionId++;
       try { window.speechSynthesis?.cancel(); } catch (e) {}
+      state.currentUtterance = null;
       state.audioQueue = [];
       state.audioPaused = false;
       audioMiniBarEl.classList.remove("open");
@@ -2746,24 +2924,72 @@
         showToast("Daily Briefing finished ✨");
         return;
       }
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      const synth = window.speechSynthesis;
+      const sessionId = ++state.audioSessionId;
+      const wasBusy = synth.speaking || synth.pending;
+
       const art = state.audioQueue[state.audioIdx];
-      audioMiniKickerEl.textContent = `🎧 Briefing ${state.audioIdx + 1}/${state.audioQueue.length} • ${art.source}`;
+      audioMiniKickerEl.textContent = `⏳ Starting ${state.audioIdx + 1}/${state.audioQueue.length} • ${art.source}`;
       audioMiniTitleEl.textContent = art.title;
       audioPlayPauseBtn.textContent = "⏸";
       state.audioPaused = false;
       audioMiniBarEl.classList.add("open");
 
-      const utter = new SpeechSynthesisUtterance(`${art.title}. ${art.description || ""}`);
+      // Keep spoken text concise so speech engines buffer and start almost immediately
+      const shortDesc = String(art.description || "").split(/(?<=[.!?])\s+/)[0].slice(0, 180);
+      const spokenText = shortDesc && !shortDesc.startsWith("Tap to read")
+        ? `${art.title}. ${shortDesc}`
+        : art.title;
+
+      const targetLang = getCurrentLangObj().hl || "en-IN";
+      const utter = new SpeechSynthesisUtterance(spokenText);
       utter.rate = state.audioRate;
-      utter.lang = getCurrentLangObj().hl || "en-IN";
+      utter.lang = targetLang;
+      const fastVoice = pickFastVoice(targetLang);
+      if (fastVoice) utter.voice = fastVoice;
+
+      utter.onstart = () => {
+        if (sessionId !== state.audioSessionId) return;
+        audioMiniKickerEl.textContent = `🔊 Playing ${state.audioIdx + 1}/${state.audioQueue.length} • ${art.source}`;
+      };
+
       utter.onend = () => {
+        if (sessionId !== state.audioSessionId) return;
         if (!state.audioPaused && state.audioQueue.length) {
           state.audioIdx++;
           speakCurrentAudioItem();
         }
       };
-      window.speechSynthesis.speak(utter);
+
+      utter.onerror = (ev) => {
+        if (sessionId !== state.audioSessionId) return;
+        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+        audioMiniKickerEl.textContent = `⚠️ Tap ▶ to retry • ${art.source}`;
+        audioPlayPauseBtn.textContent = "▶";
+        state.audioPaused = true;
+      };
+
+      // Hold a strong reference so Chrome never garbage-collects the utterance mid-playback
+      state.currentUtterance = utter;
+
+      const startSpeaking = () => {
+        if (sessionId !== state.audioSessionId) return;
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
+        } catch (e) {
+          showToast("Could not start voice playback.");
+        }
+      };
+
+      // Avoid calling cancel() unnecessarily on the first click so mobile browsers start instantly
+      if (wasBusy) {
+        try { synth.cancel(); } catch (e) {}
+        setTimeout(startSpeaking, 35);
+      } else {
+        startSpeaking();
+      }
     }
 
     function startManualBriefing(list, startIndex = 0) {
@@ -3411,6 +3637,7 @@
       renderCategories();
       initEvents();
       setupPWA();
+      preloadSpeechVoices();
       fetchWeatherAndAqi();
       fetchNews();
       fetchOnThisDay();
