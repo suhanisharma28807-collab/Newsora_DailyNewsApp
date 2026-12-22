@@ -37,7 +37,7 @@
       --radius-md: 12px;
       --radius-pill: 999px;
       --header-bg: rgba(255, 255, 255, 0.92);
-      --dock-bg: rgba(255, 255, 255, 0.88);
+      --dock-bg: rgba(255, 255, 255, 0.9);
     }
 
     [data-theme="dark"] {
@@ -53,18 +53,25 @@
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
       --header-bg: rgba(11, 17, 32, 0.9);
-      --dock-bg: rgba(17, 24, 39, 0.86);
+      --dock-bg: rgba(17, 24, 39, 0.9);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
+      width: 100%;
+      max-width: 100%;
       min-height: 100vh;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      overflow-x: clip;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -120,8 +127,21 @@
     }
 
     /* =========================================================================
-       3. PULL-TO-REFRESH & HEADER (MATCHING SCREENSHOT LAYOUT)
+       3. SCROLL PROGRESS, PULL-TO-REFRESH & HEADER
        ========================================================================= */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 1500;
+      background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+      box-shadow: 0 0 10px var(--primary-soft);
+      pointer-events: none;
+      transition: width 0.08s ease-out;
+    }
+
     .pull-indicator {
       position: fixed;
       top: 0;
@@ -150,6 +170,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
+      max-width: 100%;
       background: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -162,6 +184,7 @@
     }
 
     .header-inner {
+      width: 100%;
       max-width: 1220px;
       margin: 0 auto;
       padding: 12px 18px 10px;
@@ -241,6 +264,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .pill-btn {
@@ -346,7 +370,7 @@
 
     .search-input {
       width: 100%;
-      padding: 8px 34px 8px 34px;
+      padding: 8px 64px 8px 34px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -374,7 +398,7 @@
 
     .search-clear {
       position: absolute;
-      right: 10px;
+      right: 36px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
@@ -385,12 +409,49 @@
       display: none;
     }
 
+    .search-mic {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .search-mic:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .search-mic.listening {
+      background: rgba(220, 38, 38, 0.16);
+      color: #dc2626;
+      animation: micPulse 1.1s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-50%) scale(1.14); }
+    }
+
     /* =========================================================================
-       4. BREAKING NEWS TICKER (CLEAN, NO OVERLAP)
+       4. BREAKING NEWS TICKER
        ========================================================================= */
     .breaking-ticker {
       display: flex;
       align-items: center;
+      width: 100%;
+      max-width: 100%;
       background: linear-gradient(90deg, #b91c1c, #dc2626);
       color: #ffffff;
       height: 34px;
@@ -416,6 +477,7 @@
 
     .ticker-viewport {
       flex: 1;
+      min-width: 0;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
@@ -448,62 +510,76 @@
        5. MAIN CONTAINER, CATEGORIES, TRENDING & FEED BAR
        ========================================================================= */
     .main-container {
+      width: 100%;
       max-width: 1220px;
       margin: 0 auto;
-      padding: 16px 18px 96px;
+      padding: 16px 18px 104px;
+      overflow-x: clip;
     }
 
-    .categories-bar {
+    #dynamicHubContainer {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .categories-bar,
+    .sub-pills {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
     }
 
-    .categories-bar::-webkit-scrollbar { display: none; }
+    .categories-bar::-webkit-scrollbar,
+    .sub-pills::-webkit-scrollbar { display: none; }
 
     .cat-pill {
       flex-shrink: 0;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
-    .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .cat-pill.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
 
     .trending-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 8px 0 4px;
       scrollbar-width: none;
+      max-width: 100%;
     }
 
     .trending-row::-webkit-scrollbar { display: none; }
 
     .trending-label {
       flex-shrink: 0;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
       color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     .trend-chip {
@@ -512,11 +588,11 @@
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.76rem;
+      color: var(--text);
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .trend-chip:hover {
@@ -531,12 +607,13 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 16px 0 14px;
+      margin: 14px 0 16px;
     }
 
     .feed-heading {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
 
@@ -548,9 +625,9 @@
     }
 
     .last-updated {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-right: 4px;
+      font-weight: 500;
     }
 
     .action-btn {
@@ -562,13 +639,16 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
-    .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .action-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .action-btn.five-btn {
       background: var(--primary-soft);
@@ -577,196 +657,28 @@
     }
 
     .action-btn.briefing-btn {
-      background: rgba(139, 92, 246, 0.12);
-      border-color: rgba(139, 92, 246, 0.3);
-      color: #7c3aed;
+      background: rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.28);
+      color: #4f46e5;
     }
 
     [data-theme="dark"] .action-btn.briefing-btn {
-      color: #c4b5fd;
+      color: #a5b4fc;
     }
 
     /* =========================================================================
-       6. SPECIAL HUBS (SPORTS, MARKETS, QUIZ, LIVE TV)
-       ========================================================================= */
-    .hub-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hub-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .hub-title { font-size: 1rem; font-weight: 800; }
-
-    .sub-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .sub-pills::-webkit-scrollbar { display: none; }
-
-    .matches-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 12px;
-    }
-
-    .match-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .match-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .badge-live {
-      background: rgba(220, 38, 38, 0.15);
-      color: #dc2626;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    .badge-up {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    .match-teams { font-size: 0.9rem; font-weight: 700; color: var(--text); }
-    .match-score { font-size: 0.82rem; font-weight: 600; color: var(--primary); }
-    .match-meta { font-size: 0.74rem; color: var(--text-muted); }
-
-    /* Markets Strip */
-    .markets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-    }
-
-    .market-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-    }
-
-    .market-name { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
-    .market-val { font-size: 1rem; font-weight: 800; margin: 2px 0; }
-    .market-chg.up { font-size: 0.76rem; font-weight: 700; color: #16a34a; }
-    .market-chg.down { font-size: 0.76rem; font-weight: 700; color: #dc2626; }
-
-    /* Daily Quiz */
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .quiz-opt {
-      text-align: left;
-      padding: 10px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
-    .quiz-opt.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
-    .quiz-opt.correct { background: rgba(22, 163, 74, 0.16); border-color: #16a34a; color: #15803d; }
-    .quiz-opt.wrong { background: rgba(220, 38, 38, 0.14); border-color: #dc2626; color: #b91c1c; }
-    .quiz-opt:disabled { cursor: default; }
-
-    /* Live TV Full Page */
-    .tv-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .tv-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-
-    .tv-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .tv-btn.live-yt { background: #dc2626; border-color: #dc2626; color: #ffffff; }
-    .tv-btn.live-yt:hover { background: #b91c1c; }
-
-    .tv-player-wrap {
-      margin-bottom: 16px;
-      background: #000;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .tv-player-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
-
-    /* =========================================================================
-       7. NEWS GRID (FEATURED HERO + RESPONSIVE CARDS + COMPACT VIEW)
+       6. NEWS GRID, CARDS & SKELETONS
        ========================================================================= */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+      width: 100%;
+    }
+
+    .news-grid.compact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .news-card {
@@ -779,6 +691,7 @@
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
     }
 
     .news-card:hover {
@@ -787,7 +700,7 @@
       border-color: rgba(37, 99, 235, 0.35);
     }
 
-    .news-card.read { opacity: 0.84; }
+    .news-card.read { opacity: 0.86; }
 
     .news-card.featured {
       grid-column: 1 / -1;
@@ -797,6 +710,7 @@
 
     .card-media {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 10;
       background: var(--surface-2);
       overflow: hidden;
@@ -804,7 +718,7 @@
 
     .news-card.featured .card-media {
       aspect-ratio: auto;
-      min-height: 310px;
+      min-height: 300px;
       height: 100%;
     }
 
@@ -822,13 +736,14 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(6px);
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.85);
       color: #fbbf24;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
     }
 
     .card-body {
@@ -837,11 +752,7 @@
       flex-direction: column;
       gap: 8px;
       flex: 1;
-    }
-
-    .news-card.featured .card-body {
-      padding: 22px 24px;
-      justify-content: center;
+      min-width: 0;
     }
 
     .card-meta {
@@ -850,16 +761,42 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 0.74rem;
-      font-weight: 600;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
-    .card-source { color: var(--primary); font-weight: 700; }
+    .card-source {
+      color: var(--primary);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mood-pill,
+    .read-time-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mood-breaking { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+    .mood-good { background: rgba(22, 163, 74, 0.12); color: #16a34a; }
+    .mood-deep { background: rgba(124, 58, 237, 0.12); color: #7c3aed; }
+    .read-time-pill { background: var(--surface-2); color: var(--text-muted); }
 
     .card-title {
       font-size: 1.02rem;
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.36;
       color: var(--text);
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -868,8 +805,8 @@
     }
 
     .news-card.featured .card-title {
-      font-size: 1.45rem;
-      -webkit-line-clamp: 4;
+      font-size: 1.42rem;
+      line-height: 1.28;
     }
 
     .card-desc {
@@ -880,15 +817,17 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      flex: 1;
     }
 
     .card-footer {
-      margin-top: auto;
-      padding-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
     }
 
     .card-btn {
@@ -909,50 +848,220 @@
     }
 
     /* Compact View */
-    .news-grid.compact {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .news-grid.compact .news-card,
-    .news-grid.compact .news-card.featured {
-      grid-column: auto;
-      display: flex;
+    .news-grid.compact .news-card {
       flex-direction: row;
       align-items: stretch;
     }
 
     .news-grid.compact .card-media {
-      width: 125px;
-      min-height: 100px;
+      width: 112px;
+      min-width: 112px;
       aspect-ratio: auto;
-      flex-shrink: 0;
     }
 
     .news-grid.compact .card-desc { display: none; }
     .news-grid.compact .card-title { font-size: 0.9rem; -webkit-line-clamp: 2; }
+    .news-grid.compact .card-body { padding: 10px 12px; gap: 5px; }
 
-    /* Skeleton Loader */
+    .load-more-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0 4px;
+    }
+
+    .load-more-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
     .skeleton {
+      height: 290px;
+      border-radius: var(--radius-lg);
       background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: var(--radius-lg);
-      height: 290px;
+      animation: shimmer 1.4s infinite linear;
     }
 
     @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
     }
 
-    /* Bottom Top 5 News Section */
-    .top5-section {
-      margin-top: 26px;
+    /* =========================================================================
+       7. HUBS (SPORTS, MARKETS, QUIZ, LIVE TV, TOP 5, HISTORY)
+       ========================================================================= */
+    .hub-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .hub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hub-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .match-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .badge-live {
+      color: #dc2626;
+      background: rgba(220, 38, 38, 0.12);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .badge-up {
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .match-teams { font-size: 0.9rem; font-weight: 800; }
+    .match-score { font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+    .match-meta { font-size: 0.73rem; color: var(--text-muted); }
+
+    .markets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .market-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .market-name { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .market-val { font-size: 1.05rem; font-weight: 800; margin: 4px 0 2px; }
+    .market-chg { font-size: 0.76rem; font-weight: 700; }
+    .market-chg.up { color: #16a34a; }
+    .market-chg.down { color: #dc2626; }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .quiz-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .quiz-opt.correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.14); color: #15803d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+
+    .tv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .tv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tv-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tv-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tv-btn.live-yt {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .top5-section,
+    .history-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
+      margin-top: 22px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -961,8 +1070,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
     .top5-list {
@@ -975,26 +1084,21 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 8px;
       border-radius: var(--radius-md);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
       cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: background 0.16s ease;
     }
 
-    .top5-item:hover {
-      border-color: var(--primary);
-      transform: translateX(2px);
-    }
+    .top5-item:hover { background: var(--surface-2); }
 
     .top5-rank {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -1008,90 +1112,342 @@
       border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
-      background: var(--border);
+      background: var(--surface-2);
     }
 
-    .top5-info {
-      flex: 1;
+    .top5-info { min-width: 0; flex: 1; }
+    .top5-title { font-size: 0.88rem; font-weight: 700; line-height: 1.35; }
+    .top5-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .history-year {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-right: 8px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 26px 12px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .app-footer:hover { color: var(--primary); }
+
+    /* =========================================================================
+       8. FULL WEATHER SECTION (MSN-STYLE BENTO DASHBOARD)
+       ========================================================================= */
+    .weather-page {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
     }
 
-    .top5-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+    .weather-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(185px, 0.78fr) minmax(210px, 0.92fr) minmax(210px, 0.95fr);
+      gap: 12px;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .wb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
       overflow: hidden;
     }
 
-    .top5-meta {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 3px;
+    .wb-main {
+      grid-row: span 2;
+      justify-content: flex-start;
+      gap: 14px;
     }
 
-    /* Floating Audio Mini-Player (Manual Only — Never Auto-Starts) */
+    .wb-metrics-stack {
+      grid-row: span 2;
+      padding: 14px 16px;
+      gap: 0;
+      justify-content: space-between;
+    }
+
+    .wb-metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wb-metric-row:first-child { padding-top: 2px; }
+    .wb-metric-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .wb-metric-label { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); }
+    .wb-metric-val { font-size: 1.08rem; font-weight: 800; color: var(--text); margin: 2px 0; }
+    .wb-metric-sub { font-size: 0.74rem; font-weight: 700; color: var(--text); }
+
+    .wb-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .unit-btn.active {
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    .wb-current-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .wb-temp-huge {
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .wb-days-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .wb-days-strip::-webkit-scrollbar { display: none; }
+
+    .wb-day-tab {
+      flex: 0 0 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .wb-day-tab:hover { background: var(--surface-2); }
+
+    .wb-day-tab.active {
+      background: var(--surface-2);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wb-chart-wrap {
+      width: 100%;
+      max-width: 100%;
+      padding-top: 4px;
+      overflow: hidden;
+    }
+
+    .wb-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wb-compass-row,
+    .wb-humidity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wb-hum-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 62px;
+    }
+
+    .wb-hum-bar {
+      width: 7px;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .wb-hum-fill {
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+    }
+
+    .wb-map-card {
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      min-height: 185px;
+    }
+
+    .wb-map-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 185px;
+      border: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .wb-map-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.86);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .wb-sun-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================================
+       9. FLOATING AUDIO BAR, MOBILE DOCK, MODALS & FORM CONTROLS
+       ========================================================================= */
     .audio-mini-bar {
       position: fixed;
       left: 50%;
       bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 350;
-      width: calc(100% - 28px);
-      max-width: 560px;
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 400;
+      width: min(520px, calc(100% - 24px));
       background: var(--surface);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 10px 14px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
-      display: none;
+      box-shadow: var(--shadow-md);
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .audio-mini-bar.open { display: flex; }
-
-    .audio-mini-info {
-      flex: 1;
-      min-width: 0;
+    .audio-mini-bar.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
     }
 
-    .audio-mini-kicker {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .audio-mini-info { min-width: 0; flex: 1; }
+    .audio-mini-kicker { font-size: 0.7rem; font-weight: 700; color: var(--primary); }
     .audio-mini-title {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: var(--text);
     }
 
-    .audio-mini-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .audio-mini-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .audio-ctrl-btn {
-      padding: 6px 9px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .audio-ctrl-btn.primary {
@@ -1100,135 +1456,83 @@
       color: #ffffff;
     }
 
-    /* On This Day & Footer */
-    .history-card {
-      margin-top: 26px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .history-list {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px;
-    }
-
-    .history-item {
-      background: var(--surface-2);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-    }
-
-    .history-year {
-      display: inline-block;
-      font-weight: 800;
-      color: var(--primary);
-      margin-right: 6px;
-    }
-
-    .app-footer {
-      text-align: center;
-      padding: 28px 12px 12px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      opacity: 0.78;
-      cursor: pointer;
-    }
-
-    .app-footer:hover { opacity: 1; color: var(--primary); }
-
-    /* =========================================================================
-       8. FLOATING MOBILE BOTTOM DOCK (NO THEME ICON — HAS SETTINGS)
-       ========================================================================= */
     .mobile-bottom-nav {
       display: none;
       position: fixed;
       left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom));
+      bottom: calc(12px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      z-index: 200;
-      width: calc(100% - 28px);
-      max-width: 440px;
+      z-index: 350;
+      width: min(430px, calc(100% - 20px));
       background: var(--dock-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 6px 8px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
-      justify-content: space-around;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
       align-items: center;
+      justify-content: space-between;
+      gap: 4px;
     }
 
     .dock-btn {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 6px 4px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 0.68rem;
       font-weight: 700;
+      padding: 6px 4px;
       border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .dock-btn span.ico { font-size: 1.12rem; line-height: 1; }
-    .dock-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .dock-btn .ico { font-size: 1.05rem; line-height: 1.1; }
 
-    /* =========================================================================
-       9. MODALS & BOTTOM SHEETS
-       ========================================================================= */
+    .dock-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 500;
-      background: rgba(2, 6, 23, 0.6);
+      z-index: 800;
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .modal-overlay.open { display: flex; }
 
     .modal-box {
-      width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
+      width: min(640px, 100%);
+      max-height: 86vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: var(--shadow-md);
-      animation: modalIn 0.22s ease;
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .sheet-handle {
       display: none;
-      width: 40px;
+      width: 42px;
       height: 4px;
       border-radius: 99px;
       background: var(--border);
-      margin: 8px auto 0;
+      margin: 10px auto 2px;
     }
 
     .modal-head {
@@ -1240,7 +1544,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .modal-title { font-size: 1rem; font-weight: 800; }
+    .modal-title { font-size: 0.96rem; font-weight: 800; }
 
     .modal-close {
       width: 32px;
@@ -1249,93 +1553,44 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
     .modal-body {
-      padding: 16px 18px 20px;
+      padding: 16px 18px 22px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .article-modal-img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-    }
-
-    .article-modal-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .article-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .article-modal-text {
-      line-height: 1.72;
-      color: var(--text-muted);
-    }
-
-    .jargon-term {
-      border-bottom: 2px dotted var(--primary);
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .jargon-box {
-      display: none;
-      background: var(--primary-soft);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      line-height: 1.5;
-    }
-
-    .jargon-box.visible { display: block; }
-
-    .note-composer {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .note-composer.open { display: flex; }
-
     .modal-input {
       width: 100%;
       padding: 9px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       font-size: 0.84rem;
       outline: none;
     }
 
+    .modal-input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
     .choice-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 8px;
     }
 
     .choice-btn {
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -1351,11 +1606,10 @@
       color: #ffffff;
     }
 
-    /* Settings Cards & Toggle */
     .setting-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 14px;
       padding: 13px 14px;
       display: flex;
       flex-direction: column;
@@ -1369,15 +1623,15 @@
       gap: 12px;
     }
 
-    .setting-title { font-size: 0.9rem; font-weight: 700; }
-    .setting-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+    .setting-title { font-size: 0.88rem; font-weight: 800; color: var(--text); }
+    .setting-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
 
     .toggle-switch {
       width: 44px;
       height: 24px;
       border-radius: 99px;
       border: none;
-      background: #94a3b8;
+      background: var(--border);
       position: relative;
       cursor: pointer;
       flex-shrink: 0;
@@ -1399,30 +1653,104 @@
     .toggle-switch.on { background: var(--primary); }
     .toggle-switch.on::after { transform: translateX(20px); }
 
+    .accent-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .accent-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .accent-swatch.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
     .note-tag {
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
       background: var(--primary-soft);
       color: var(--primary);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
     }
 
     .forecast-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
     .forecast-day {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       padding: 10px;
       text-align: center;
       font-size: 0.8rem;
     }
+
+    .article-modal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .article-modal-title { font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+    .article-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+    .article-modal-text { line-height: 1.72; color: var(--text); }
+
+    .jargon-term {
+      border-bottom: 2px dotted var(--primary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .jargon-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .jargon-box.visible { display: block; }
+
+    .note-composer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .note-composer.open { display: flex; }
 
     /* Toast & Back to Top */
     .toast {
@@ -1474,8 +1802,16 @@
     .back-to-top.visible { display: inline-flex; align-items: center; justify-content: center; }
 
     /* =========================================================================
-       10. RESPONSIVE BREAKPOINTS
+       10. RESPONSIVE BREAKPOINTS (MOBILE-FIRST LOCKED TO 100% WIDTH)
        ========================================================================= */
+    @media (max-width: 1080px) {
+      .weather-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wb-main { grid-column: 1 / -1; grid-row: auto; }
+      .wb-metrics-stack { grid-row: auto; }
+    }
+
     @media (max-width: 960px) {
       .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .news-card.featured { grid-template-columns: 1fr; }
@@ -1483,10 +1819,21 @@
     }
 
     @media (max-width: 680px) {
+      .app-header { width: 100%; max-width: 100%; }
       .header-inner { padding: 10px 12px 8px; gap: 8px; }
+      .header-controls { width: 100%; gap: 6px; }
+      .pill-btn { padding: 6px 10px; font-size: 0.74rem; }
       .nav-tabs { display: none; }
-      .search-box { max-width: 100%; }
-      .news-grid, .news-grid.compact { grid-template-columns: 1fr; }
+      .search-box { width: 100%; min-width: 0; max-width: 100%; }
+      .main-container { padding: 12px 12px 112px; }
+      .feed-bar { margin: 12px 0; }
+      .feed-heading { font-size: 1.05rem; }
+      .news-grid, .news-grid.compact { grid-template-columns: minmax(0, 1fr); }
+      .weather-bento { grid-template-columns: minmax(0, 1fr); }
+      .wb-main, .wb-metrics-stack { grid-column: auto; grid-row: auto; }
+      .wb-card { padding: 14px; border-radius: 16px; }
+      .wb-temp-huge { font-size: 2.6rem; }
+      .wb-day-tab { flex: 0 0 58px; padding: 8px 4px; }
       .mobile-bottom-nav { display: flex; }
       .audio-mini-bar { bottom: calc(82px + env(safe-area-inset-bottom)); }
       .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom)); right: 14px; }
@@ -1498,6 +1845,9 @@
   </style>
 </head>
 <body>
+  <!-- Glowing Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
   <!-- Automatic Splash Screen -->
   <div class="splash-screen" id="splashScreen" title="Tap to enter Newsora">
     <svg class="splash-logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -1537,7 +1887,7 @@
   <!-- Pull-to-Refresh Indicator -->
   <div class="pull-indicator" id="pullIndicator">↓ Release to refresh headlines</div>
 
-  <!-- Sticky Header (Exact Screenshot Layout) -->
+  <!-- Sticky Header -->
   <header class="app-header" id="appHeader">
     <div class="header-inner">
       <div class="header-top">
@@ -1580,7 +1930,7 @@
 
         <div class="header-controls">
           <button type="button" class="pill-btn streak-pill" id="streakBtn" title="Your daily reading streak">🔥 1d</button>
-          <button type="button" class="pill-btn weather-pill" id="weatherBtn" title="Change City & View AQI / 3-Day Forecast">🌤️ Patna • Loading...</button>
+          <button type="button" class="pill-btn weather-pill" id="weatherBtn" title="Open Full 7-Day Weather Dashboard">🌤️ Patna • Loading...</button>
           <button type="button" class="pill-btn" id="languageBtn" title="Switch among 22 Indian Languages">🌐 English ▾</button>
           <button type="button" class="pill-btn" id="themeBtn" title="Cycle Auto (Sunrise/Sunset), Light, Dark">🌓 Auto</button>
           <button type="button" class="pill-btn" id="settingsBtn" title="Settings & About Newsora">⚙️ Settings</button>
@@ -1592,6 +1942,7 @@
         <nav class="nav-tabs" aria-label="Main Navigation">
           <button type="button" class="nav-tab active" data-tab="feed">📰 Top Feed</button>
           <button type="button" class="nav-tab" data-tab="local">📍 Local News</button>
+          <button type="button" class="nav-tab" data-tab="weather">🌤️ Weather</button>
           <button type="button" class="nav-tab" data-tab="livetv">📺 Live TV</button>
           <button type="button" class="nav-tab" data-tab="saved">🔖 Saved <span class="count-badge" id="savedCountBadge">0</span></button>
         </nav>
@@ -1600,6 +1951,7 @@
           <span class="search-icon">🔍</span>
           <input type="text" id="searchInput" class="search-input" placeholder="Search news, cricket, exams... (Press /)" autocomplete="off" />
           <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">✕</button>
+          <button type="button" id="voiceSearchBtn" class="search-mic" aria-label="Voice search" title="Search by Voice">🎤</button>
         </div>
       </div>
     </div>
@@ -1642,7 +1994,7 @@
       </div>
     </div>
 
-    <!-- Dynamic Contextual Hubs (Sports / Markets / Quiz / Live TV) -->
+    <!-- Dynamic Contextual Hubs (Weather / Sports / Markets / Quiz / Live TV) -->
     <section id="dynamicHubContainer"></section>
 
     <!-- News Feed Grid -->
@@ -1673,10 +2025,10 @@
     </div>
   </div>
 
-  <!-- Floating Mobile Bottom Dock (No Theme Icon — Settings Included) -->
+  <!-- Floating Mobile Bottom Dock (Weather & Settings Included, No Theme Button) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="dock-btn active" data-tab="feed"><span class="ico">📰</span>Feed</button>
-    <button type="button" class="dock-btn" data-tab="local"><span class="ico">📍</span>Local</button>
+    <button type="button" class="dock-btn" data-tab="weather"><span class="ico">🌤️</span>Weather</button>
     <button type="button" class="dock-btn" data-tab="livetv"><span class="ico">📺</span>Live TV</button>
     <button type="button" class="dock-btn" data-tab="saved"><span class="ico">🔖</span>Saved</button>
     <button type="button" class="dock-btn" id="mobileSettingsBtn"><span class="ico">⚙️</span>Settings</button>
@@ -1780,6 +2132,7 @@
       lang: "newsora_lang_v1",
       city: "newsora_city_v1",
       theme: "newsora_theme_mode_v1",
+      accent: "newsora_accent_v1",
       saved: "newsora_saved_v1",
       read: "newsora_read_v1",
       compact: "newsora_compact_v1",
@@ -1791,7 +2144,14 @@
       notes: "newsora_notes_v1"
     };
 
-    /* Photo-rich real live news RSS feeds so cards display real news photography */
+    const ACCENT_THEMES = {
+      blue: { label: "Ocean Blue", dot: "#2563eb", light: "#2563eb", lightHover: "#1d4ed8", dark: "#3b82f6", darkHover: "#60a5fa", soft: "rgba(37, 99, 235, 0.12)" },
+      purple: { label: "Royal Purple", dot: "#7c3aed", light: "#7c3aed", lightHover: "#6d28d9", dark: "#8b5cf6", darkHover: "#a78bfa", soft: "rgba(124, 58, 237, 0.14)" },
+      rose: { label: "Sunset Rose", dot: "#e11d48", light: "#e11d48", lightHover: "#be123c", dark: "#f43f5e", darkHover: "#fb7185", soft: "rgba(225, 29, 72, 0.13)" },
+      emerald: { label: "Emerald Mint", dot: "#059669", light: "#059669", lightHover: "#047857", dark: "#10b981", darkHover: "#34d399", soft: "rgba(5, 150, 105, 0.13)" },
+      amber: { label: "Amber Gold", dot: "#d97706", light: "#d97706", lightHover: "#b45309", dark: "#f59e0b", darkHover: "#fbbf24", soft: "rgba(217, 119, 6, 0.14)" }
+    };
+
     const PHOTO_RSS_FEEDS = {
       en: {
         all: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
@@ -1882,24 +2242,24 @@
     ];
 
     const LIVE_TV_CHANNELS = [
-      { cat: "india", name: "DD News", desc: "Official 24×7 Public Broadcaster of India", liveUrl: "https://www.youtube.com/@DDNews/streams", channelUrl: "https://www.youtube.com/@DDNews", embedId: "" },
-      { cat: "india", name: "Sansad TV", desc: "Live Parliament Proceedings & Policy Debates", liveUrl: "https://www.youtube.com/@SansadTV/streams", channelUrl: "https://www.youtube.com/@SansadTV", embedId: "" },
-      { cat: "india", name: "Aaj Tak", desc: "24×7 Hindi Breaking News & Ground Reports", liveUrl: "https://www.youtube.com/@aajtak/streams", channelUrl: "https://www.youtube.com/@aajtak", embedId: "" },
-      { cat: "india", name: "NDTV India", desc: "National Headlines, Politics & Special Shows", liveUrl: "https://www.youtube.com/@ndtvindia/streams", channelUrl: "https://www.youtube.com/@ndtvindia", embedId: "" },
-      { cat: "world", name: "WION", desc: "Global News from an Indian Perspective", liveUrl: "https://www.youtube.com/@WION/streams", channelUrl: "https://www.youtube.com/@WION", embedId: "" },
-      { cat: "world", name: "Al Jazeera English", desc: "24×7 International Breaking Coverage", liveUrl: "https://www.youtube.com/@aljazeeraenglish/streams", channelUrl: "https://www.youtube.com/@aljazeeraenglish", embedId: "" },
-      { cat: "world", name: "DW News", desc: "Global Affairs, Europe & World Reports", liveUrl: "https://www.youtube.com/@dwnews/streams", channelUrl: "https://www.youtube.com/@dwnews", embedId: "" },
-      { cat: "tech", name: "Tech Burner / Tech News", desc: "Gadget Launches, AI & Tech Explained", liveUrl: "https://www.youtube.com/results?search_query=tech+news+live", channelUrl: "https://www.youtube.com/@CNBCtelevision", embedId: "" },
-      { cat: "business", name: "CNBC-TV18", desc: "Live Sensex, Nifty, Startups & Economy", liveUrl: "https://www.youtube.com/@cnbctv18/streams", channelUrl: "https://www.youtube.com/@cnbctv18", embedId: "" },
-      { cat: "business", name: "ET Now", desc: "Indian Markets, Budget & Business Live", liveUrl: "https://www.youtube.com/@ETNOW/streams", channelUrl: "https://www.youtube.com/@ETNOW", embedId: "" },
-      { cat: "sports", name: "Sports Tak", desc: "Live Cricket Analysis, Match Previews & Scores", liveUrl: "https://www.youtube.com/@SportsTak/streams", channelUrl: "https://www.youtube.com/@SportsTak", embedId: "" },
-      { cat: "sports", name: "Star Sports", desc: "Match Highlights, Cricket & Pro Kabaddi", liveUrl: "https://www.youtube.com/@StarSportsIndia/streams", channelUrl: "https://www.youtube.com/@StarSportsIndia", embedId: "" },
-      { cat: "entertainment", name: "Zoom / Film Companion", desc: "Cinema, Interviews & Entertainment Updates", liveUrl: "https://www.youtube.com/@zoomtv/streams", channelUrl: "https://www.youtube.com/@zoomtv", embedId: "" },
-      { cat: "science", name: "ISRO Official", desc: "Live Rocket Launches, Chandrayaan & Gaganyaan", liveUrl: "https://www.youtube.com/@isroofficial5866/streams", channelUrl: "https://www.youtube.com/@isroofficial5866", embedId: "" },
-      { cat: "science", name: "NASA Live", desc: "Spacewalks, ISS Earth Views & Launches", liveUrl: "https://www.youtube.com/@NASA/streams", channelUrl: "https://www.youtube.com/@NASA", embedId: "" },
-      { cat: "health", name: "WHO & Health Updates", desc: "Global Health Briefings & Medical Science", liveUrl: "https://www.youtube.com/@who/streams", channelUrl: "https://www.youtube.com/@who", embedId: "" },
-      { cat: "exams", name: "StudyIQ IAS", desc: "Daily Current Affairs & UPSC/BPSC Analysis", liveUrl: "https://www.youtube.com/@StudyIQIAS/streams", channelUrl: "https://www.youtube.com/@StudyIQIAS", embedId: "" },
-      { cat: "exams", name: "Drishti IAS", desc: "Editorial Analysis & Civil Services Prep", liveUrl: "https://www.youtube.com/@DrishtiIASvideos/streams", channelUrl: "https://www.youtube.com/@DrishtiIASvideos", embedId: "" }
+      { cat: "india", name: "DD News", desc: "Official 24×7 Public Broadcaster of India", liveUrl: "https://www.youtube.com/@DDNews/streams", channelUrl: "https://www.youtube.com/@DDNews" },
+      { cat: "india", name: "Sansad TV", desc: "Live Parliament Proceedings & Policy Debates", liveUrl: "https://www.youtube.com/@SansadTV/streams", channelUrl: "https://www.youtube.com/@SansadTV" },
+      { cat: "india", name: "Aaj Tak", desc: "24×7 Hindi Breaking News & Ground Reports", liveUrl: "https://www.youtube.com/@aajtak/streams", channelUrl: "https://www.youtube.com/@aajtak" },
+      { cat: "india", name: "NDTV India", desc: "National Headlines, Politics & Special Shows", liveUrl: "https://www.youtube.com/@ndtvindia/streams", channelUrl: "https://www.youtube.com/@ndtvindia" },
+      { cat: "world", name: "WION", desc: "Global News from an Indian Perspective", liveUrl: "https://www.youtube.com/@WION/streams", channelUrl: "https://www.youtube.com/@WION" },
+      { cat: "world", name: "Al Jazeera English", desc: "24×7 International Breaking Coverage", liveUrl: "https://www.youtube.com/@aljazeeraenglish/streams", channelUrl: "https://www.youtube.com/@aljazeeraenglish" },
+      { cat: "world", name: "DW News", desc: "Global Affairs, Europe & World Reports", liveUrl: "https://www.youtube.com/@dwnews/streams", channelUrl: "https://www.youtube.com/@dwnews" },
+      { cat: "tech", name: "Tech Burner / Tech News", desc: "Gadget Launches, AI & Tech Explained", liveUrl: "https://www.youtube.com/results?search_query=tech+news+live", channelUrl: "https://www.youtube.com/@CNBCtelevision" },
+      { cat: "business", name: "CNBC-TV18", desc: "Live Sensex, Nifty, Startups & Economy", liveUrl: "https://www.youtube.com/@cnbctv18/streams", channelUrl: "https://www.youtube.com/@cnbctv18" },
+      { cat: "business", name: "ET Now", desc: "Indian Markets, Budget & Business Live", liveUrl: "https://www.youtube.com/@ETNOW/streams", channelUrl: "https://www.youtube.com/@ETNOW" },
+      { cat: "sports", name: "Sports Tak", desc: "Live Cricket Analysis, Match Previews & Scores", liveUrl: "https://www.youtube.com/@SportsTak/streams", channelUrl: "https://www.youtube.com/@SportsTak" },
+      { cat: "sports", name: "Star Sports", desc: "Match Highlights, Cricket & Pro Kabaddi", liveUrl: "https://www.youtube.com/@StarSportsIndia/streams", channelUrl: "https://www.youtube.com/@StarSportsIndia" },
+      { cat: "entertainment", name: "Zoom / Film Companion", desc: "Cinema, Interviews & Entertainment Updates", liveUrl: "https://www.youtube.com/@zoomtv/streams", channelUrl: "https://www.youtube.com/@zoomtv" },
+      { cat: "science", name: "ISRO Official", desc: "Live Rocket Launches, Chandrayaan & Gaganyaan", liveUrl: "https://www.youtube.com/@isroofficial5866/streams", channelUrl: "https://www.youtube.com/@isroofficial5866" },
+      { cat: "science", name: "NASA Live", desc: "Spacewalks, ISS Earth Views & Launches", liveUrl: "https://www.youtube.com/@NASA/streams", channelUrl: "https://www.youtube.com/@NASA" },
+      { cat: "health", name: "WHO & Health Updates", desc: "Global Health Briefings & Medical Science", liveUrl: "https://www.youtube.com/@who/streams", channelUrl: "https://www.youtube.com/@who" },
+      { cat: "exams", name: "StudyIQ IAS", desc: "Daily Current Affairs & UPSC/BPSC Analysis", liveUrl: "https://www.youtube.com/@StudyIQIAS/streams", channelUrl: "https://www.youtube.com/@StudyIQIAS" },
+      { cat: "exams", name: "Drishti IAS", desc: "Editorial Analysis & Civil Services Prep", liveUrl: "https://www.youtube.com/@DrishtiIASvideos/streams", channelUrl: "https://www.youtube.com/@DrishtiIASvideos" }
     ];
 
     const DAILY_QUIZ_BANK = [
@@ -1973,6 +2333,7 @@
       lat: 25.5941,
       lon: 85.1376,
       themeMode: localStorage.getItem(STORAGE_KEYS.theme) || "auto",
+      accent: localStorage.getItem(STORAGE_KEYS.accent) || "blue",
       compactView: localStorage.getItem(STORAGE_KEYS.compact) === "true",
       calmMode: localStorage.getItem(STORAGE_KEYS.calm) === "true",
       mutedWords: safeParse(STORAGE_KEYS.muted, []),
@@ -1982,8 +2343,11 @@
       examNotes: safeParse(STORAGE_KEYS.notes, []),
       streak: safeParse(STORAGE_KEYS.streak, { count: 1, lastDate: getTodayKey(), totalRead: 0 }),
       articles: [],
+      visibleCount: 4,
       searchQuery: "",
       weatherData: null,
+      tempUnit: "C",
+      selectedWeatherDay: 0,
       readerFontSize: 16,
       deferredPrompt: null,
       quizPhase: "start",
@@ -2018,8 +2382,10 @@
     const mobileSettingsBtn = document.getElementById("mobileSettingsBtn");
     const installAppBtn = document.getElementById("installAppBtn");
     const savedCountBadgeEl = document.getElementById("savedCountBadge");
+    const scrollProgressBarEl = document.getElementById("scrollProgressBar");
     const searchInputEl = document.getElementById("searchInput");
     const searchClearBtn = document.getElementById("searchClearBtn");
+    const voiceSearchBtn = document.getElementById("voiceSearchBtn");
     const breakingTickerEl = document.getElementById("breakingTicker");
     const tickerTrackEl = document.getElementById("tickerTrack");
     const categoriesBarEl = document.getElementById("categoriesBar");
@@ -2123,9 +2489,41 @@
       return html;
     }
 
+    function getStoryMoodAndReadTime(article) {
+      const text = `${article.title || ""} ${article.description || ""}`.toLowerCase();
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.min(4, Math.ceil(words / 45)));
+      const readTime = `${mins} min read`;
+
+      const pubMs = new Date(article.pubDate).getTime();
+      const isFresh = !isNaN(pubMs) && (Date.now() - pubMs) < 90 * 60 * 1000;
+
+      let mood = null;
+      if (/\b(breaking|just in|live updates|urgent|alert)\b/.test(text) || isFresh) {
+        mood = { label: "⚡ Breaking", cls: "mood-breaking" };
+      } else if (/\b(win|wins|won|record|breakthrough|award|launch|success|milestone|historic|medal|gold|growth|boost|clean energy|free)\b/.test(text)) {
+        mood = { label: "✨ Good News", cls: "mood-good" };
+      } else if (/\b(explained|analysis|report|inside|guide|review|interview|special|why |how )\b/.test(text)) {
+        mood = { label: "📊 Deep Dive", cls: "mood-deep" };
+      }
+      return { mood, readTime };
+    }
+
     /* =========================================================================
-       5. THEME (AUTO SUNRISE/SUNSET, LIGHT, DARK) & STREAK
+       5. THEME (AUTO SUNRISE/SUNSET, LIGHT, DARK), ACCENT COLORS & STREAK
        ========================================================================= */
+    function applyAccentTheme() {
+      const palette = ACCENT_THEMES[state.accent] || ACCENT_THEMES.blue;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const primary = isDark ? palette.dark : palette.light;
+      const hover = isDark ? palette.darkHover : palette.lightHover;
+      document.documentElement.style.setProperty("--primary", primary);
+      document.documentElement.style.setProperty("--primary-hover", hover);
+      document.documentElement.style.setProperty("--primary-soft", palette.soft);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", primary);
+    }
+
     function applyTheme() {
       let resolved = state.themeMode;
       if (state.themeMode === "auto") {
@@ -2133,6 +2531,7 @@
         resolved = (hr >= 6 && hr < 18) ? "light" : "dark";
       }
       document.documentElement.setAttribute("data-theme", resolved);
+      applyAccentTheme();
       const labels = { auto: "🌓 Auto", light: "☀️ Light", dark: "🌙 Dark" };
       themeBtn.textContent = labels[state.themeMode] || "🌓 Auto";
     }
@@ -2159,48 +2558,471 @@
     }
 
     /* =========================================================================
-       6. WEATHER, LIVE AQI & 3-DAY FORECAST (OPEN-METEO)
+       6. WEATHER, LIVE AQI & 7-DAY FORECAST (OPEN-METEO)
        ========================================================================= */
+    function getWeatherInfo(code, isDay = 1) {
+      const c = Number(code);
+      if (c === 0) return { icon: isDay ? "☀️" : "🌙", label: "Clear Sky" };
+      if (c === 1) return { icon: isDay ? "🌤️" : "🌙", label: "Mainly Clear" };
+      if (c === 2) return { icon: "⛅", label: "Partly Cloudy" };
+      if (c === 3) return { icon: "☁️", label: "Overcast" };
+      if (c === 45 || c === 48) return { icon: "🌫️", label: "Fog / Haze" };
+      if ([51, 53, 55, 56, 57].includes(c)) return { icon: "🌦️", label: "Drizzle" };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(c)) return { icon: "🌧️", label: "Rain" };
+      if ([71, 73, 75, 77, 85, 86].includes(c)) return { icon: "❄️", label: "Snow" };
+      if ([95, 96, 99].includes(c)) return { icon: "⛈️", label: "Thunderstorm" };
+      return { icon: "🌤️", label: "Fair" };
+    }
+
+    function getAqiStatus(aqi) {
+      if (aqi <= 50) return { text: "Good", color: "#16a34a" };
+      if (aqi <= 100) return { text: "Moderate", color: "#ca8a04" };
+      if (aqi <= 150) return { text: "Sensitive", color: "#ea580c" };
+      if (aqi <= 200) return { text: "Unhealthy", color: "#dc2626" };
+      return { text: "Very Unhealthy", color: "#9333ea" };
+    }
+
+    function formatClockTime(isoStr) {
+      if (!isoStr) return "—";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "—";
+      return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    }
+
     async function fetchWeatherAndAqi(cityName = state.city, lat = state.lat, lon = state.lon) {
       try {
-        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3`;
-        const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10`;
+        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,surface_pressure,visibility,weather_code,is_day,precipitation&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=7`;
+        const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10,ozone`;
         const [wRes, aRes] = await Promise.all([fetch(wUrl), fetch(aUrl)]);
         const wJson = await wRes.json();
         const aJson = await aRes.json();
 
-        const temp = Math.round(wJson.current?.temperature_2m ?? 22);
-        const hum = Math.round(wJson.current?.relative_humidity_2m ?? 55);
-        const wind = Math.round(wJson.current?.wind_speed_10m ?? 6);
+        const cur = wJson.current || {};
+        const temp = Math.round(cur.temperature_2m ?? 22);
+        const feelsLike = Math.round(cur.apparent_temperature ?? temp);
+        const hum = Math.round(cur.relative_humidity_2m ?? 55);
+        const dewPoint = Math.round(cur.dew_point_2m ?? Math.max(0, temp - ((100 - hum) / 5)));
+        const wind = Math.round(cur.wind_speed_10m ?? 6);
+        const windDir = Math.round(cur.wind_direction_10m ?? 120);
+        const pressure = Math.round(cur.surface_pressure ?? 1013);
+        const visibilityKm = cur.visibility != null ? Number((cur.visibility / 1000).toFixed(1)) : 6.0;
+        const precip = cur.precipitation ?? 0;
+        const weatherCode = cur.weather_code ?? 1;
+        const isDay = cur.is_day ?? 1;
+        const info = getWeatherInfo(weatherCode, isDay);
+
         const aqi = Math.round(aJson.current?.us_aqi ?? 90);
         const pm25 = aJson.current?.pm2_5 ?? "—";
         const pm10 = aJson.current?.pm10 ?? "—";
+        const ozone = aJson.current?.ozone ?? "—";
 
-        state.weatherData = { city: cityName, temp, hum, wind, aqi, pm25, pm10, daily: wJson.daily };
-        weatherBtn.textContent = `🌤️ ${cityName} ${temp}°C · 💧 ${hum}% · 💨 ${wind} km/h · 🌫️ AQI ${aqi}`;
+        const hourlyByDay = {};
+        if (wJson.hourly && Array.isArray(wJson.hourly.time)) {
+          for (let i = 0; i < wJson.hourly.time.length; i++) {
+            const iso = wJson.hourly.time[i];
+            const dayKey = iso.slice(0, 10);
+            if (!hourlyByDay[dayKey]) hourlyByDay[dayKey] = [];
+            hourlyByDay[dayKey].push({
+              time: iso,
+              hour: Number(iso.slice(11, 13)),
+              temp: Math.round(wJson.hourly.temperature_2m[i]),
+              code: wJson.hourly.weather_code[i],
+              rain: wJson.hourly.precipitation_probability?.[i] ?? 0
+            });
+          }
+        }
+
+        state.weatherData = {
+          city: cityName,
+          lat,
+          lon,
+          updatedAt: new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }),
+          temp,
+          feelsLike,
+          hum,
+          dewPoint,
+          wind,
+          windDir,
+          pressure,
+          visibilityKm,
+          precip,
+          weatherCode,
+          isDay,
+          condition: info.label,
+          icon: info.icon,
+          aqi,
+          pm25,
+          pm10,
+          ozone,
+          hourlyByDay,
+          daily: wJson.daily
+        };
+        weatherBtn.textContent = `${info.icon} ${cityName} ${temp}°C · 💧 ${hum}% · 💨 ${wind} km/h · 🌫️ AQI ${aqi}`;
+        if (state.activeTab === "weather") renderWeatherPage();
       } catch (e) {
         weatherBtn.textContent = `📍 ${cityName}`;
       }
     }
 
-    async function searchCityAndApply(cityQuery) {
-      if (!cityQuery.trim()) return;
-      try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityQuery.trim())}&count=1`);
-        const data = await res.json();
-        if (data.results && data.results.length) {
-          const r = data.results[0];
-          state.city = r.name;
-          state.lat = r.latitude;
-          state.lon = r.longitude;
-          localStorage.setItem(STORAGE_KEYS.city, state.city);
-          await fetchWeatherAndAqi(state.city, state.lat, state.lon);
-          renderWeatherModal();
-          showToast(`City updated to ${state.city} 📍`);
-          if (state.activeTab === "local" || state.activeCategory === "local") fetchNews();
-        } else {
-          showToast("City not found. Try another name!");
+    function fmtTemp(c) {
+      if (c == null || isNaN(c)) return "—";
+      return state.tempUnit === "F" ? Math.round((c * 9) / 5 + 32) : Math.round(c);
+    }
+
+    function getBeaufortText(kmh) {
+      if (kmh < 2) return "Force: 0 (calm)";
+      if (kmh < 6) return "Force: 1 (light air)";
+      if (kmh < 12) return "Force: 2 (light breeze)";
+      if (kmh < 20) return "Force: 3 (gentle breeze)";
+      if (kmh < 29) return "Force: 4 (moderate)";
+      if (kmh < 39) return "Force: 5 (fresh breeze)";
+      return "Force: 6+ (strong wind)";
+    }
+
+    function buildHourlyTempChartSvg(points) {
+      const sampleHours = [1, 4, 7, 10, 13, 16, 19, 22];
+      const pts = sampleHours.map((hr) => {
+        const found = (points || []).find((p) => p.hour === hr) || (points || [])[0];
+        return {
+          label: hr === 12 ? "12 PM" : hr > 12 ? `${hr - 12} PM` : `${hr} AM`,
+          val: fmtTemp(found ? found.temp : 20)
+        };
+      });
+
+      const w = 520, h = 132, padX = 28, topY = 34, botY = 92;
+      const vals = pts.map((p) => p.val);
+      const minV = Math.min(...vals) - 2;
+      const maxV = Math.max(...vals) + 2;
+      const span = Math.max(1, maxV - minV);
+
+      const coords = pts.map((p, i) => ({
+        x: padX + (i * (w - padX * 2)) / (pts.length - 1),
+        y: botY - ((p.val - minV) / span) * (botY - topY),
+        val: p.val,
+        label: p.label
+      }));
+
+      let lineD = `M ${coords[0].x} ${coords[0].y}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const c1 = coords[i], c2 = coords[i + 1];
+        const midX = (c1.x + c2.x) / 2;
+        lineD += ` C ${midX} ${c1.y}, ${midX} ${c2.y}, ${c2.x} ${c2.y}`;
+      }
+      const areaD = `${lineD} L ${coords[coords.length - 1].x} ${botY + 8} L ${coords[0].x} ${botY + 8} Z`;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:100%;height:auto;display:block;" aria-label="Hourly temperature curve">
+          <defs>
+            <linearGradient id="tempAreaGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#86efac" stop-opacity="0.34"/>
+              <stop offset="45%" stop-color="#fde047" stop-opacity="0.42"/>
+              <stop offset="72%" stop-color="#fb923c" stop-opacity="0.44"/>
+              <stop offset="100%" stop-color="#86efac" stop-opacity="0.32"/>
+            </linearGradient>
+            <linearGradient id="tempLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#22c55e"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="75%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaD}" fill="url(#tempAreaGrad)"/>
+          <path d="${lineD}" fill="none" stroke="url(#tempLineGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="${padX}" y1="${botY + 12}" x2="${w - padX}" y2="${botY + 12}" stroke="var(--border)" stroke-width="1"/>
+          ${coords.map((c) => `
+            <text x="${c.x}" y="${c.y - 10}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">${c.val}°</text>
+            <line x1="${c.x}" y1="${botY + 9}" x2="${c.x}" y2="${botY + 15}" stroke="var(--text-muted)" stroke-width="1"/>
+            <text x="${c.x}" y="${botY + 29}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">${c.label}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function renderWeatherPage() {
+      feedTitleEl.textContent = `🌤️ Weather Dashboard • ${state.city}`;
+      newsGridEl.innerHTML = "";
+      const w = state.weatherData;
+
+      if (!w) {
+        dynamicHubContainerEl.innerHTML = `<div class="hub-panel" style="text-align:center;padding:28px;">Loading full 7-day weather &amp; air quality for <strong>${escapeHtml(state.city)}</strong>...</div>`;
+        fetchWeatherAndAqi();
+        return;
+      }
+
+      const dayIdx = Math.min(state.selectedWeatherDay, (w.daily?.time?.length || 1) - 1);
+      const selectedDateKey = w.daily?.time?.[dayIdx];
+      const dayMax = fmtTemp(w.daily?.temperature_2m_max?.[dayIdx] ?? w.temp);
+      const dayMin = fmtTemp(w.daily?.temperature_2m_min?.[dayIdx] ?? w.temp);
+      const aqiInfo = getAqiStatus(w.aqi);
+      const uvNum = w.daily?.uv_index_max?.[dayIdx] != null ? Number(w.daily.uv_index_max[dayIdx]) : 3;
+      const uvLabel = uvNum >= 8 ? "Very High" : uvNum >= 6 ? "High" : uvNum >= 3 ? "Moderate" : "Low";
+      const visLabel = w.visibilityKm >= 8 ? "Excellent" : w.visibilityKm >= 4 ? "Good" : w.visibilityKm >= 2 ? "Moderate" : "Low";
+
+      const srIso = w.daily?.sunrise?.[dayIdx];
+      const ssIso = w.daily?.sunset?.[dayIdx];
+      const sunrise = formatClockTime(srIso);
+      const sunset = formatClockTime(ssIso);
+      let daylightStr = "10hrs 30mins";
+      if (srIso && ssIso) {
+        const mins = Math.max(0, Math.round((new Date(ssIso) - new Date(srIso)) / 60000));
+        daylightStr = `${Math.floor(mins / 60)}hrs ${mins % 60}mins`;
+      }
+
+      const aqiDash = Math.min(100, Math.round((w.aqi / 300) * 100));
+      const uvDash = Math.min(100, Math.round((uvNum / 11) * 100));
+
+      const dLat = 0.22, dLon = 0.30;
+      const bbox = `${(w.lon - dLon).toFixed(4)},${(w.lat - dLat).toFixed(4)},${(w.lon + dLon).toFixed(4)},${(w.lat + dLat).toFixed(4)}`;
+      const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${w.lat},${w.lon}`;
+      const mapFullUrl = `https://www.openstreetmap.org/?mlat=${w.lat}&mlon=${w.lon}#map=11/${w.lat}/${w.lon}`;
+
+      const daysStripHtml = (w.daily?.time || []).map((dt, idx) => {
+        const dObj = new Date(dt);
+        const label = idx === 0 ? "Today" : dObj.toLocaleDateString("en-IN", { weekday: "short", day: "numeric" });
+        const dInfo = getWeatherInfo(w.daily.weather_code?.[idx], 1);
+        const mx = fmtTemp(w.daily.temperature_2m_max[idx]);
+        const mn = fmtTemp(w.daily.temperature_2m_min[idx]);
+        return `
+          <button type="button" class="wb-day-tab ${idx === dayIdx ? "active" : ""}" data-wday="${idx}">
+            <span style="font-size:0.74rem;font-weight:${idx === dayIdx ? "800" : "600"};">${label}</span>
+            <span style="font-size:1.35rem;line-height:1;">${dInfo.icon}</span>
+            <span style="font-size:0.74rem;font-weight:700;">${mx}° <span style="color:var(--text-muted);font-weight:500;">${mn}°</span></span>
+          </button>
+        `;
+      }).join("");
+
+      const humBarsHtml = Array.from({ length: 7 }).map((_, i) => {
+        const fillPct = Math.max(18, Math.min(100, w.hum - (i % 2 === 0 ? 0 : 8)));
+        return `<div class="wb-hum-bar"><div class="wb-hum-fill" style="height:${fillPct}%;"></div></div>`;
+      }).join("");
+
+      const selectedDayHourly = (w.hourlyByDay && w.hourlyByDay[selectedDateKey]) || [];
+      const chartSvg = buildHourlyTempChartSvg(selectedDayHourly);
+
+      dynamicHubContainerEl.innerHTML = `
+        <div class="weather-page">
+          <div class="hub-panel" style="margin-bottom:0;padding:12px 14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="weatherPageCityInput" class="modal-input" style="flex:1;min-width:160px;" placeholder="Search any city (e.g., Patna, Delhi, Mumbai)..." value="${escapeHtml(state.city)}" />
+              <button type="button" class="pill-btn primary" id="weatherPageSearchBtn">Search</button>
+              <button type="button" class="pill-btn" id="weatherPageGpsBtn" title="Use your current GPS location">🎯 Allow location access</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
+              ${["Patna", "New Delhi", "Mumbai", "Bengaluru", "Kolkata", "Hyderabad", "Jaipur", "Pune"].map((c) => `<button type="button" class="trend-chip wp-quick-city" data-city="${c}">${c}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="weather-bento">
+            <div class="wb-card wb-main">
+              <div class="wb-header-row">
+                <div>
+                  <div style="font-size:0.96rem;font-weight:800;">${escapeHtml(w.city)} &nbsp;<span style="font-weight:600;color:var(--text-muted);">${w.updatedAt}</span></div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">Updated just now • Feels like ${fmtTemp(w.feelsLike)}°${state.tempUnit}</div>
+                </div>
+                <div class="unit-toggle" role="group" aria-label="Temperature Unit">
+                  <button type="button" class="unit-btn ${state.tempUnit === "F" ? "active" : ""}" data-unit="F">°F</button>
+                  <button type="button" class="unit-btn ${state.tempUnit === "C" ? "active" : ""}" data-unit="C">°C</button>
+                </div>
+              </div>
+
+              <div class="wb-current-row">
+                <span style="font-size:3rem;line-height:1;">${w.icon}</span>
+                <div class="wb-temp-huge">${fmtTemp(w.temp)}°<span style="font-size:1.4rem;vertical-align:top;">${state.tempUnit}</span></div>
+                <div>
+                  <div style="font-size:1rem;font-weight:800;">${escapeHtml(w.condition)}</div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-top:2px;">H ${dayMax}° &nbsp; L ${dayMin}°</div>
+                </div>
+              </div>
+
+              <div class="wb-days-strip">${daysStripHtml}</div>
+
+              <div class="wb-chart-wrap">${chartSvg}</div>
+            </div>
+
+            <div class="wb-card wb-metrics-stack">
+              <div class="wb-metric-row">
+                <div>
+                  <div class="wb-metric-label">Visibility</div>
+                  <div class="wb-metric-val">${w.visibilityKm} <span style="font-size:0.76rem;font-weight:600;">km</span></div>
+                  <div class="wb-metric-sub">${visLabel}</div>
+                </div>
+                <svg width="52" height="36" viewBox="0 0 52 36" aria-hidden="true">
+                  <rect x="14" y="4" width="24" height="5" rx="2.5" fill="#22c55e" opacity="${w.visibilityKm >= 6 ? 1 : 0.25}"/>
+                  <rect x="10" y="12" width="32" height="5" rx="2.5" fill="#22c55e" opacity="${w.visibilityKm >= 4 ? 1 : 0.25}"/>
+                  <rect x="6" y="20" width="40" height="5" rx="2.5" fill="#16a34a" opacity="${w.visibilityKm >= 2 ? 1 : 0.25}"/>
+                  <rect x="2" y="28" width="48" height="5" rx="2.5" fill="#15803d"/>
+                </svg>
+              </div>
+
+              <div class="wb-metric-row">
+                <div>
+                  <div class="wb-metric-label">Pressure</div>
+                  <div class="wb-metric-val">${w.pressure} <span style="font-size:0.74rem;font-weight:600;">mb</span></div>
+                </div>
+                <svg width="56" height="24" viewBox="0 0 56 24" aria-hidden="true">
+                  <path d="M 4 12 Q 26 11 46 15" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="48" cy="15" r="3.5" fill="#3b82f6"/>
+                </svg>
+              </div>
+
+              <div class="wb-metric-row">
+                <div>
+                  <div class="wb-metric-label">AQI</div>
+                  <div class="wb-metric-val">${w.aqi}</div>
+                  <div class="wb-metric-sub" style="color:${aqiInfo.color};">${aqiInfo.text}</div>
+                </div>
+                <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+                  <circle cx="23" cy="23" r="17" fill="none" stroke="var(--surface-2)" stroke-width="5"/>
+                  <circle cx="23" cy="23" r="17" fill="none" stroke="${aqiInfo.color}" stroke-width="5" stroke-dasharray="${aqiDash} 110" stroke-linecap="round" transform="rotate(135 23 23)"/>
+                </svg>
+              </div>
+
+              <div class="wb-metric-row">
+                <div>
+                  <div class="wb-metric-label">UV</div>
+                  <div class="wb-metric-val">${uvNum.toFixed(0)}</div>
+                  <div class="wb-metric-sub">${uvLabel}</div>
+                </div>
+                <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="uvArcGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#22c55e"/>
+                      <stop offset="50%" stop-color="#facc15"/>
+                      <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="23" cy="23" r="17" fill="none" stroke="var(--surface-2)" stroke-width="5"/>
+                  <circle cx="23" cy="23" r="17" fill="none" stroke="url(#uvArcGrad)" stroke-width="5" stroke-dasharray="${Math.max(18, uvDash)} 110" stroke-linecap="round" transform="rotate(135 23 23)"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card-title"><span>Wind</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
+              <div class="wb-compass-row">
+                <svg width="82" height="82" viewBox="0 0 82 82" aria-label="Wind direction compass">
+                  <circle cx="41" cy="41" r="32" fill="none" stroke="var(--border)" stroke-width="4"/>
+                  <text x="41" y="13" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">N</text>
+                  <text x="72" y="44" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">E</text>
+                  <text x="41" y="76" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">S</text>
+                  <text x="10" y="44" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">W</text>
+                  <g transform="rotate(${w.windDir} 41 41)">
+                    <polygon points="41,20 48,49 41,44 34,49" fill="#3b82f6"/>
+                  </g>
+                </svg>
+                <div style="text-align:right;">
+                  <div style="font-size:1.35rem;font-weight:800;">${w.wind} <span style="font-size:0.78rem;font-weight:600;">km/h</span></div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">Wind Speed</div>
+                </div>
+              </div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text);">${getBeaufortText(w.wind)}</div>
+            </div>
+
+            <div class="wb-card wb-map-card">
+              <iframe class="wb-map-frame" src="${mapEmbedUrl}" loading="lazy" title="Weather Location Map"></iframe>
+              <a class="wb-map-btn" href="${mapFullUrl}" target="_blank" rel="noopener noreferrer">🗺️ Larger Map</a>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card-title"><span>Humidity</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
+              <div class="wb-humidity-row">
+                <div class="wb-hum-bars">${humBarsHtml}</div>
+                <div style="text-align:right;">
+                  <div style="font-size:1.35rem;font-weight:800;">${w.hum}%</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">${w.hum > 70 ? "Humid" : w.hum < 35 ? "Dry" : "Comfortable"}</div>
+                  <div style="font-size:1rem;font-weight:800;">${fmtTemp(w.dewPoint)}°</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">Dew point</div>
+                </div>
+              </div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text);">PM2.5: ${w.pm25} • PM10: ${w.pm10}</div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card-title"><span>Sun hours</span></div>
+              <div style="text-align:center;">
+                <svg viewBox="0 0 180 78" style="width:100%;max-width:190px;height:auto;" aria-label="Sun hours arc">
+                  <defs>
+                    <linearGradient id="sunArcGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#f97316"/>
+                      <stop offset="50%" stop-color="#dc2626"/>
+                      <stop offset="100%" stop-color="#9333ea"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 16 62 Q 42 56 54 44" fill="none" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M 54 44 Q 90 -2 126 44" fill="none" stroke="url(#sunArcGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M 126 44 Q 138 56 164 62" fill="none" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="54" cy="44" r="4" fill="var(--surface)" stroke="#f97316" stroke-width="2.5"/>
+                  <circle cx="126" cy="44" r="4" fill="var(--surface)" stroke="#9333ea" stroke-width="2.5"/>
+                </svg>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:-6px;">${daylightStr}</div>
+              </div>
+              <div class="wb-sun-times">
+                <div><strong>${sunrise}</strong><div style="font-size:0.7rem;color:var(--text-muted);">Sunrise</div></div>
+                <div style="text-align:right;"><strong>${sunset}</strong><div style="font-size:0.7rem;color:var(--text-muted);">Sunset</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cityInput = document.getElementById("weatherPageCityInput");
+      document.getElementById("weatherPageSearchBtn")?.addEventListener("click", () => searchCityAndApply(cityInput.value));
+      cityInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") searchCityAndApply(cityInput.value); });
+      dynamicHubContainerEl.querySelectorAll(".wp-quick-city").forEach((b) => {
+        b.addEventListener("click", () => searchCityAndApply(b.dataset.city));
+      });
+      dynamicHubContainerEl.querySelectorAll(".unit-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.tempUnit = b.dataset.unit;
+          renderWeatherPage();
+        });
+      });
+      dynamicHubContainerEl.querySelectorAll(".wb-day-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.selectedWeatherDay = Number(b.dataset.wday);
+          renderWeatherPage();
+        });
+      });
+      document.getElementById("weatherPageGpsBtn")?.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showToast("GPS is not available on this device.");
+          return;
         }
+        showToast("Detecting your location...");
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            state.lat = pos.coords.latitude;
+            state.lon = pos.coords.longitude;
+            state.city = "My Location";
+            await fetchWeatherAndAqi(state.city, state.lat, state.lon);
+            showToast("Updated to your live GPS weather 📍");
+          },
+          () => showToast("Location permission denied.")
+        );
+      });
+    }
+
+    async function searchCityAndApply(cityQuery) {
+      const q = String(cityQuery || "").trim();
+      if (!q) return;
+      showToast(`Updating weather for ${q}...`);
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);
+        const json = await res.json();
+        const place = json?.results?.[0];
+        if (!place) {
+          showToast(`City "${q}" not found. Try another name.`);
+          return;
+        }
+        state.city = place.name;
+        state.lat = place.latitude;
+        state.lon = place.longitude;
+        state.selectedWeatherDay = 0;
+        localStorage.setItem(STORAGE_KEYS.city, state.city);
+        await fetchWeatherAndAqi(state.city, state.lat, state.lon);
+        if (weatherModal.classList.contains("open")) renderWeatherModal();
+        if (state.activeTab === "local" || state.activeCategory === "local") fetchNews(true);
+        showToast(`Weather updated for ${state.city} 🌤️`);
       } catch (e) {
         showToast("Could not search city right now.");
       }
@@ -2208,7 +3030,7 @@
 
     function renderWeatherModal() {
       const w = state.weatherData;
-      const daysHtml = (w && w.daily && w.daily.time) ? w.daily.time.map((dt, idx) => {
+      const daysHtml = (w && w.daily && w.daily.time) ? w.daily.time.slice(0, 3).map((dt, idx) => {
         const label = idx === 0 ? "Today" : new Date(dt).toLocaleDateString("en-IN", { weekday: "short" });
         const maxT = Math.round(w.daily.temperature_2m_max[idx]);
         const minT = Math.round(w.daily.temperature_2m_min[idx]);
@@ -2277,7 +3099,6 @@
 
     function buildRssUrl() {
       const q = state.searchQuery.trim();
-      // Use real photo-rich publisher RSS feeds for standard categories when not searching
       if (!q && state.activeTab !== "local" && state.activeCategory !== "local") {
         let targetCat = state.activeCategory;
         if (targetCat === "foryou") {
@@ -2347,6 +3168,11 @@
 
     async function fetchNews(force = false) {
       updateViewControls();
+      if (state.activeTab === "weather") {
+        top5SectionEl.style.display = "none";
+        renderWeatherPage();
+        return;
+      }
       if (state.activeTab === "livetv") {
         top5SectionEl.style.display = "none";
         renderLiveTvPage();
@@ -2360,6 +3186,7 @@
         return;
       }
 
+      state.visibleCount = 4;
       renderDynamicHub();
       const langObj = getCurrentLangObj();
       const catObj = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
@@ -2398,7 +3225,7 @@
 
         if (data.status === "ok" && Array.isArray(data.items) && data.items.length) {
           const feedSourceName = data.feed?.title ? data.feed.title.split("|")[0].split("-")[0].trim() : "Newsora Wire";
-          const parsed = data.items.slice(0, 18).map((item, i) => {
+          const parsed = data.items.slice(0, 19).map((item, i) => {
             const parts = String(item.title || "").split(" - ");
             const source = (activeUrl.includes("news.google.com") && parts.length > 1) ? parts.pop().trim() : (item.author || feedSourceName);
             const cleanTitle = (activeUrl.includes("news.google.com") ? parts.join(" - ").trim() : item.title) || item.title;
@@ -2444,7 +3271,7 @@
 
     function renderTopFiveBottom(list = state.articles) {
       const top5 = filterArticles(list).slice(0, 5);
-      if (!top5.length || state.activeTab === "livetv" || state.activeTab === "saved") {
+      if (!top5.length || state.activeTab === "livetv" || state.activeTab === "saved" || state.activeTab === "weather") {
         top5SectionEl.style.display = "none";
         return;
       }
@@ -2511,10 +3338,15 @@
         return;
       }
 
-      newsGridEl.innerHTML = filtered.map((article, idx) => {
+      const isPaginatedFeed = state.activeTab !== "saved";
+      const visibleList = isPaginatedFeed ? filtered.slice(0, state.visibleCount) : filtered;
+      const remaining = Math.max(0, filtered.length - visibleList.length);
+
+      const cardsHtml = visibleList.map((article, idx) => {
         const isFeatured = idx === 0 && !state.compactView;
         const isSaved = state.savedArticles.some((s) => s.link === article.link);
         const isRead = state.readLinks.includes(article.link);
+        const { mood, readTime } = getStoryMoodAndReadTime(article);
         return `
           <article class="news-card ${isFeatured ? "featured" : ""} ${isRead ? "read" : ""}" data-idx="${idx}">
             <div class="card-media">
@@ -2525,6 +3357,10 @@
               <div class="card-meta">
                 <span class="card-source">${escapeHtml(article.source)}</span>
                 <span>${timeAgo(article.pubDate)}</span>
+              </div>
+              <div class="card-tags-row">
+                ${mood ? `<span class="mood-pill ${mood.cls}">${mood.label}</span>` : ""}
+                <span class="read-time-pill">⏱️ ${readTime}</span>
               </div>
               <h2 class="card-title">${escapeHtml(article.title)}</h2>
               <p class="card-desc">${escapeHtml(article.description)}</p>
@@ -2537,8 +3373,19 @@
         `;
       }).join("");
 
+      const loadMoreHtml = (isPaginatedFeed && remaining > 0) ? `
+        <div class="load-more-wrap">
+          <button type="button" class="pill-btn primary" id="loadMoreStoriesBtn" style="padding:10px 22px;font-size:0.84rem;">
+            Load ${Math.min(3, remaining)} More Stories ↓
+          </button>
+          <span class="load-more-meta">Showing ${visibleList.length} of ${filtered.length} stories</span>
+        </div>
+      ` : "";
+
+      newsGridEl.innerHTML = cardsHtml + loadMoreHtml;
+
       newsGridEl.querySelectorAll(".news-card").forEach((card) => {
-        const article = filtered[Number(card.dataset.idx)];
+        const article = visibleList[Number(card.dataset.idx)];
         card.addEventListener("click", (e) => {
           if (e.target.closest(".save-card-btn")) return;
           openArticleModal(article);
@@ -2548,8 +3395,14 @@
       newsGridEl.querySelectorAll(".save-card-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          toggleSaveArticle(filtered[Number(btn.dataset.idx)]);
+          toggleSaveArticle(visibleList[Number(btn.dataset.idx)]);
         });
+      });
+
+      document.getElementById("loadMoreStoriesBtn")?.addEventListener("click", () => {
+        triggerHaptic(10);
+        state.visibleCount += 3;
+        renderNewsGrid(list);
       });
     }
 
@@ -2683,7 +3536,6 @@
         state.quizUsedIndices = [];
         available = DAILY_QUIZ_BANK.map((_, idx) => idx);
       }
-      // Fisher-Yates shuffle for a fresh set of 5 questions
       for (let i = available.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [available[i], available[j]] = [available[j], available[i]];
@@ -2701,7 +3553,6 @@
     }
 
     function renderQuizHub() {
-      // Phase 1: Start Quiz Panel
       if (state.quizPhase === "start") {
         dynamicHubContainerEl.innerHTML = `
           <div class="hub-panel" style="text-align:center;padding:24px 18px;">
@@ -2720,7 +3571,6 @@
         return;
       }
 
-      // Phase 3: Final Score Summary Panel
       if (state.quizPhase === "result") {
         const total = state.quizSet.length || 5;
         const pct = Math.round((state.quizScore / total) * 100);
@@ -2748,7 +3598,6 @@
         return;
       }
 
-      // Phase 2: Active Quiz Panel (Select -> Lock Answer -> Next / Submit)
       const item = state.quizSet[state.quizIndex];
       const total = state.quizSet.length;
       const isLast = state.quizIndex === total - 1;
@@ -2794,7 +3643,6 @@
         </div>
       `;
 
-      // Option selection (can change freely until locked)
       dynamicHubContainerEl.querySelectorAll(".quiz-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (state.quizLocked) return;
@@ -2804,7 +3652,6 @@
         });
       });
 
-      // Lock Answer button
       document.getElementById("quizLockBtn")?.addEventListener("click", () => {
         if (state.quizSelectedOpt === null || state.quizLocked) return;
         triggerHaptic(12);
@@ -2813,7 +3660,6 @@
         renderQuizHub();
       });
 
-      // Next Question button (Q1–Q4)
       document.getElementById("quizNextBtn")?.addEventListener("click", () => {
         state.quizIndex++;
         state.quizSelectedOpt = null;
@@ -2821,7 +3667,6 @@
         renderQuizHub();
       });
 
-      // Submit Quiz button (after Q5 is locked)
       document.getElementById("quizSubmitBtn")?.addEventListener("click", () => {
         triggerHaptic(15);
         state.quizPhase = "result";
@@ -2876,14 +3721,12 @@
     }
 
     /* =========================================================================
-       10. MANUAL AUDIO BRIEFING PLAYER (NEVER AUTO-STARTS) & ARTICLE READER MODAL
+       10. MANUAL AUDIO BRIEFING PLAYER & ARTICLE READER MODAL
        ========================================================================= */
     function preloadSpeechVoices() {
       if (!("speechSynthesis" in window)) return;
       const load = () => {
-        try {
-          state.voices = window.speechSynthesis.getVoices() || [];
-        } catch (e) {}
+        try { state.voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
       };
       load();
       window.speechSynthesis.onvoiceschanged = load;
@@ -2894,7 +3737,6 @@
       if (!voices.length) return null;
       const norm = String(targetLang || "en-IN").toLowerCase();
       const base = norm.split("-")[0];
-      // Prefer fast on-device (localService) voices so playback starts immediately without cloud buffering
       return (
         voices.find((v) => v.localService && v.lang.toLowerCase() === norm) ||
         voices.find((v) => v.localService && v.lang.toLowerCase().startsWith(base)) ||
@@ -2936,7 +3778,6 @@
       state.audioPaused = false;
       audioMiniBarEl.classList.add("open");
 
-      // Keep spoken text concise so speech engines buffer and start almost immediately
       const shortDesc = String(art.description || "").split(/(?<=[.!?])\s+/)[0].slice(0, 180);
       const spokenText = shortDesc && !shortDesc.startsWith("Tap to read")
         ? `${art.title}. ${shortDesc}`
@@ -2970,7 +3811,6 @@
         state.audioPaused = true;
       };
 
-      // Hold a strong reference so Chrome never garbage-collects the utterance mid-playback
       state.currentUtterance = utter;
 
       const startSpeaking = () => {
@@ -2983,7 +3823,6 @@
         }
       };
 
-      // Avoid calling cancel() unnecessarily on the first click so mobile browsers start instantly
       if (wasBusy) {
         try { synth.cancel(); } catch (e) {}
         setTimeout(startSpeaking, 35);
@@ -3160,6 +3999,19 @@
     function renderSettingsModal() {
       settingsModalBodyEl.innerHTML = `
         <div class="setting-card">
+          <div class="setting-title">🎨 Accent Color Theme</div>
+          <div class="setting-desc">Pick your favorite vibe for Newsora buttons, badges &amp; highlights:</div>
+          <div class="accent-swatches">
+            ${Object.entries(ACCENT_THEMES).map(([key, t]) => `
+              <button type="button" class="accent-swatch ${state.accent === key ? "active" : ""}" data-accent="${key}">
+                <span class="swatch-dot" style="background:${t.dot};"></span>
+                ${escapeHtml(t.label)}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="setting-card">
           <div class="setting-row">
             <div>
               <div class="setting-title">🕊️ Calm Mode</div>
@@ -3216,16 +4068,16 @@
             <span class="note-tag">v1.0 • PWA</span>
           </div>
           <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.58;">
-            <strong>Newsora</strong> is a fast, clutter-free news app built to keep you informed without the noise or doomscrolling—bringing together local &amp; global headlines, live sports, exam prep, and smart reading tools in one place.
+            <strong>Newsora</strong> is a fast, clutter-free news app built to keep you informed without the noise or doomscrolling—bringing together local &amp; global headlines, live sports, exam prep, weather, and smart reading tools in one place.
           </p>
           <div style="font-size:0.82rem;font-weight:700;margin-top:2px;">✨ What Newsora Can Do:</div>
           <ul style="margin-left:18px;font-size:0.81rem;color:var(--text-muted);display:flex;flex-direction:column;gap:5px;line-height:1.45;">
             <li><strong>🌐 22 Indian Languages:</strong> Switch seamlessly between English, Hindi, Maithili, Bengali, Tamil, Urdu &amp; more.</li>
             <li><strong>🏆 Sports Hub &amp; 📺 Live TV:</strong> Live match scores, upcoming fixtures, and category-wise YouTube news channels.</li>
-            <li><strong>📍 Local News, Weather &amp; AQI:</strong> Live city temperature, PM2.5/PM10 air quality, 3-day forecast &amp; Sunrise/Sunset auto theme.</li>
+            <li><strong>🌤️ Full 7-Day Weather &amp; AQI:</strong> Interactive hourly curve, visibility, pressure, UV, wind compass, humidity &amp; map.</li>
             <li><strong>🎓 Exam Prep:</strong> Daily Current Affairs Quiz, Exam Notebook with exportable revision sheets &amp; Smart Jargon Buster.</li>
-            <li><strong>🕊️ Mindful Reading:</strong> Today's 5 (2-minute edition), Calm Mode &amp; Custom Mute Words.</li>
-            <li><strong>📸 Share &amp; Install:</strong> 1-tap WhatsApp Story Cards, Live Markets, On This Day in History &amp; full offline PWA install.</li>
+            <li><strong>🕊️ Mindful Reading:</strong> Today's 5 (2-minute edition), Calm Mode, Custom Mute Words &amp; Manual Audio Briefing.</li>
+            <li><strong>📸 Share &amp; Install:</strong> 1-tap Story Cards, Accent Color Themes, Voice Search &amp; full offline PWA install.</li>
           </ul>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--border);margin-top:4px;">
             <span style="font-size:0.78rem;color:var(--text-muted);">Newsora · Built with 💜 by Suhani · © 2026</span>
@@ -3233,6 +4085,17 @@
           </div>
         </div>
       `;
+
+      settingsModalBodyEl.querySelectorAll(".accent-swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          triggerHaptic(10);
+          state.accent = btn.dataset.accent;
+          localStorage.setItem(STORAGE_KEYS.accent, state.accent);
+          applyAccentTheme();
+          renderSettingsModal();
+          showToast(`Accent: ${ACCENT_THEMES[state.accent].label} 🎨`);
+        });
+      });
 
       document.getElementById("settingsCalmToggle").addEventListener("click", () => {
         state.calmMode = !state.calmMode;
@@ -3375,12 +4238,13 @@
     function updateViewControls() {
       const isLiveTv = state.activeTab === "livetv";
       const isSaved = state.activeTab === "saved";
-      categoriesBarEl.style.display = (isLiveTv || isSaved) ? "none" : "flex";
-      trendingRowEl.style.display = (isLiveTv || isSaved) ? "none" : "flex";
-      todaysFiveBtn.style.display = (isLiveTv || isSaved) ? "none" : "inline-flex";
-      dailyBriefingBtn.style.display = (isLiveTv || isSaved) ? "none" : "inline-flex";
-      layoutToggleBtn.style.display = isLiveTv ? "none" : "inline-flex";
-      refreshBtn.style.display = (isLiveTv || isSaved) ? "none" : "inline-flex";
+      const isWeather = state.activeTab === "weather";
+      categoriesBarEl.style.display = (isLiveTv || isSaved || isWeather) ? "none" : "flex";
+      trendingRowEl.style.display = (isLiveTv || isSaved || isWeather) ? "none" : "flex";
+      todaysFiveBtn.style.display = (isLiveTv || isSaved || isWeather) ? "none" : "inline-flex";
+      dailyBriefingBtn.style.display = (isLiveTv || isSaved || isWeather) ? "none" : "inline-flex";
+      layoutToggleBtn.style.display = (isLiveTv || isWeather) ? "none" : "inline-flex";
+      refreshBtn.style.display = (isLiveTv || isSaved || isWeather) ? "none" : "inline-flex";
 
       document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
@@ -3449,12 +4313,10 @@
        14. EVENT LISTENERS & INITIALIZATION
        ========================================================================= */
     function initEvents() {
-      // Splash auto-dismiss
       const hideSplash = () => splashScreenEl.classList.add("hidden");
       splashScreenEl.addEventListener("click", hideSplash);
       setTimeout(hideSplash, 1750);
 
-      // Brand home click
       document.getElementById("brandHomeBtn").addEventListener("click", () => {
         state.activeTab = "feed";
         state.activeCategory = "all";
@@ -3465,7 +4327,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // Tabs (Desktop & Mobile Floating Dock)
       document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           triggerHaptic(10);
@@ -3478,16 +4339,19 @@
         });
       });
 
-      // Top Controls
       streakBtn.addEventListener("click", () => showToast(`🔥 ${state.streak.count}-day streak • ${state.streak.totalRead || 0} stories read!`));
-      weatherBtn.addEventListener("click", () => { renderWeatherModal(); openModal(weatherModal); });
+      weatherBtn.addEventListener("click", () => {
+        triggerHaptic(10);
+        state.activeTab = "weather";
+        fetchNews();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
       languageBtn.addEventListener("click", () => { renderLanguageGrid(); openModal(languageModal); });
       themeBtn.addEventListener("click", cycleThemeMode);
       settingsBtn.addEventListener("click", () => { renderSettingsModal(); openModal(settingsModal); });
       mobileSettingsBtn.addEventListener("click", () => { renderSettingsModal(); openModal(settingsModal); });
       document.getElementById("footerAboutBtn").addEventListener("click", () => { renderSettingsModal(); openModal(settingsModal); });
 
-      // Feed Actions
       todaysFiveBtn.addEventListener("click", openTodaysFiveModal);
       dailyBriefingBtn.addEventListener("click", () => {
         triggerHaptic(10);
@@ -3531,7 +4395,6 @@
         fetchNews(true);
       });
 
-      // Search & Trending
       let searchTimer;
       searchInputEl.addEventListener("input", () => {
         searchClearBtn.style.display = searchInputEl.value ? "block" : "none";
@@ -3548,6 +4411,56 @@
         state.searchQuery = "";
         fetchNews();
       });
+
+      let activeRecognition = null;
+      voiceSearchBtn.addEventListener("click", () => {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast("Voice search isn't supported on this browser.");
+          return;
+        }
+        if (activeRecognition) {
+          try { activeRecognition.stop(); } catch (e) {}
+          activeRecognition = null;
+          voiceSearchBtn.classList.remove("listening");
+          return;
+        }
+        try {
+          triggerHaptic(12);
+          const rec = new SpeechRec();
+          rec.lang = getCurrentLangObj().hl || "en-IN";
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          activeRecognition = rec;
+          voiceSearchBtn.classList.add("listening");
+          showToast("🎤 Listening... Speak a topic");
+
+          rec.onresult = (ev) => {
+            const spoken = ev.results?.[0]?.[0]?.transcript?.trim();
+            if (spoken) {
+              searchInputEl.value = spoken;
+              searchClearBtn.style.display = "block";
+              state.searchQuery = spoken;
+              state.activeTab = "feed";
+              showToast(`🔍 Searching: "${spoken}"`);
+              fetchNews(true);
+            }
+          };
+          rec.onerror = () => {
+            showToast("Couldn't hear that. Tap 🎤 to try again.");
+          };
+          rec.onend = () => {
+            activeRecognition = null;
+            voiceSearchBtn.classList.remove("listening");
+          };
+          rec.start();
+        } catch (e) {
+          activeRecognition = null;
+          voiceSearchBtn.classList.remove("listening");
+          showToast("Could not start microphone.");
+        }
+      });
+
       document.querySelectorAll(".trend-chip[data-query]").forEach((chip) => {
         chip.addEventListener("click", () => {
           searchInputEl.value = chip.dataset.query;
@@ -3558,7 +4471,6 @@
         });
       });
 
-      // Keyboard shortcut "/" for Search & Esc to close modals
       document.addEventListener("keydown", (e) => {
         if (e.key === "/" && document.activeElement !== searchInputEl) {
           e.preventDefault();
@@ -3568,7 +4480,6 @@
         }
       });
 
-      // Modal close buttons & backdrop click
       document.querySelectorAll("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(document.getElementById(btn.dataset.close)));
       });
@@ -3576,10 +4487,11 @@
         ov.addEventListener("click", (e) => { if (e.target === ov) closeModal(ov); });
       });
 
-      // Smart Auto-Hide Header & Back-to-Top
       let lastY = window.scrollY;
       window.addEventListener("scroll", () => {
         const y = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollProgressBarEl.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
         backToTopBtn.classList.toggle("visible", y > 400);
         if (y > 140 && y > lastY + 8) appHeaderEl.classList.add("header-hidden");
         else if (y < lastY - 8 || y < 80) appHeaderEl.classList.remove("header-hidden");
@@ -3588,14 +4500,13 @@
 
       backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-      // Pull-to-Refresh Touch Gesture (cleanly cancels & hides on release/cancel)
       let startY = 0, pulling = false;
       const resetPull = () => {
         pulling = false;
         pullIndicatorEl.classList.remove("visible");
       };
       window.addEventListener("touchstart", (e) => {
-        if (window.scrollY === 0 && !document.querySelector(".modal-overlay.open")) {
+        if (e.touches.length === 1 && window.scrollY === 0 && !document.querySelector(".modal-overlay.open")) {
           startY = e.touches[0].clientY;
           pulling = true;
         }
@@ -3628,11 +4539,11 @@
       layoutToggleBtn.textContent = state.compactView ? "▦ Cards" : "▤ Compact";
       savedCountBadgeEl.textContent = state.savedArticles.length;
 
-      // Support PWA Home Screen Shortcut deep links (?view=local|sports|livetv|five)
       const viewParam = new URLSearchParams(window.location.search).get("view");
       if (viewParam === "local") { state.activeTab = "local"; state.activeCategory = "local"; }
       else if (viewParam === "sports") { state.activeTab = "feed"; state.activeCategory = "sports"; }
       else if (viewParam === "livetv") { state.activeTab = "livetv"; }
+      else if (viewParam === "weather") { state.activeTab = "weather"; }
 
       renderCategories();
       initEvents();
