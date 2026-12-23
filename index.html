@@ -2136,7 +2136,7 @@
       saved: "newsora_saved_v1",
       read: "newsora_read_v1",
       compact: "newsora_compact_v1",
-      cache: "newsora_feed_cache_v5",
+      cache: "newsora_feed_cache_v6",
       prefs: "newsora_prefs_v1",
       streak: "newsora_streak_v1",
       calm: "newsora_calm_v1",
@@ -2171,6 +2171,54 @@
         world: "https://feeds.bbci.co.uk/hindi/rss.xml",
         sports: "https://www.aajtak.in/rssfeeds/?id=sports",
         entertainment: "https://www.aajtak.in/rssfeeds/?id=entertainment"
+      },
+      bn: {
+        all: "https://feeds.bbci.co.uk/bengali/rss.xml",
+        india: "https://feeds.bbci.co.uk/bengali/rss.xml",
+        world: "https://feeds.bbci.co.uk/bengali/rss.xml"
+      },
+      mr: {
+        all: "https://feeds.bbci.co.uk/marathi/rss.xml",
+        india: "https://feeds.bbci.co.uk/marathi/rss.xml",
+        world: "https://feeds.bbci.co.uk/marathi/rss.xml"
+      },
+      te: {
+        all: "https://feeds.bbci.co.uk/telugu/rss.xml",
+        india: "https://feeds.bbci.co.uk/telugu/rss.xml",
+        world: "https://feeds.bbci.co.uk/telugu/rss.xml"
+      },
+      ta: {
+        all: "https://feeds.bbci.co.uk/tamil/rss.xml",
+        india: "https://feeds.bbci.co.uk/tamil/rss.xml",
+        world: "https://feeds.bbci.co.uk/tamil/rss.xml"
+      },
+      gu: {
+        all: "https://feeds.bbci.co.uk/gujarati/rss.xml",
+        india: "https://feeds.bbci.co.uk/gujarati/rss.xml",
+        world: "https://feeds.bbci.co.uk/gujarati/rss.xml"
+      },
+      ur: {
+        all: "https://feeds.bbci.co.uk/urdu/rss.xml",
+        india: "https://feeds.bbci.co.uk/urdu/rss.xml",
+        world: "https://feeds.bbci.co.uk/urdu/rss.xml"
+      },
+      pa: {
+        all: "https://feeds.bbci.co.uk/punjabi/rss.xml",
+        india: "https://feeds.bbci.co.uk/punjabi/rss.xml",
+        world: "https://feeds.bbci.co.uk/punjabi/rss.xml"
+      },
+      ne: {
+        all: "https://feeds.bbci.co.uk/nepali/rss.xml",
+        india: "https://feeds.bbci.co.uk/nepali/rss.xml",
+        world: "https://feeds.bbci.co.uk/nepali/rss.xml"
+      },
+      kn: {
+        all: "https://vijaykarnataka.com/rssfeedstopstories.cms",
+        india: "https://vijaykarnataka.com/rssfeedstopstories.cms"
+      },
+      ml: {
+        all: "https://www.manoramaonline.com/news/latest-news.rss",
+        india: "https://www.manoramaonline.com/news/latest-news.rss"
       }
     };
 
@@ -2182,21 +2230,21 @@
       { code: "te", name: "తెలుగు (Telugu)", hl: "te", gl: "IN", ceid: "IN:te" },
       { code: "ta", name: "தமிழ் (Tamil)", hl: "ta", gl: "IN", ceid: "IN:ta" },
       { code: "gu", name: "ગુજરાતી (Gujarati)", hl: "gu", gl: "IN", ceid: "IN:gu" },
-      { code: "ur", name: "اردو (Urdu)", hl: "ur", gl: "IN", ceid: "IN:ur", rtl: true },
+      { code: "ur", name: "اردو (Urdu)", hl: "ur", gl: "PK", ceid: "PK:ur", rtl: true },
       { code: "kn", name: "ಕನ್ನಡ (Kannada)", hl: "kn", gl: "IN", ceid: "IN:kn" },
-      { code: "or", name: "ଓଡ଼ିଆ (Odia)", hl: "or", gl: "IN", ceid: "IN:or" },
+      { code: "or", name: "ଓଡ଼ିଆ (Odia)", hl: "en-IN", gl: "IN", ceid: "IN:en", queryExtra: "Odisha Odia" },
       { code: "ml", name: "മലയാളം (Malayalam)", hl: "ml", gl: "IN", ceid: "IN:ml" },
       { code: "pa", name: "ਪੰਜਾਬੀ (Punjabi)", hl: "pa", gl: "IN", ceid: "IN:pa" },
-      { code: "as", name: "অসমীয়া (Assamese)", hl: "as", gl: "IN", ceid: "IN:as" },
-      { code: "mai", name: "मैथिली (Maithili)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "Bihar Maithili" },
-      { code: "sat", name: "संताली (Santali)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "Jharkhand Santali" },
-      { code: "ks", name: "کٲشُر (Kashmiri)", hl: "ur", gl: "IN", ceid: "IN:ur", queryExtra: "Kashmir", rtl: true },
-      { code: "ne", name: "नेपाली (Nepali)", hl: "ne", gl: "IN", ceid: "IN:ne" },
-      { code: "kok", name: "कोंकणी (Konkani)", hl: "mr", gl: "IN", ceid: "IN:mr", queryExtra: "Goa Konkani" },
-      { code: "sd", name: "सिन्धी (Sindhi)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "Sindhi" },
-      { code: "doi", name: "डोगरी (Dogri)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "Jammu Dogri" },
-      { code: "mni", name: "মৈতৈলোন্ (Manipuri)", hl: "en-IN", gl: "IN", ceid: "IN:en", queryExtra: "Manipur" },
-      { code: "sa", name: "संस्कृतम् (Sanskrit)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "Sanskrit India" }
+      { code: "as", name: "অসমীয়া (Assamese)", hl: "en-IN", gl: "IN", ceid: "IN:en", queryExtra: "Assam Assamese" },
+      { code: "mai", name: "मैथिली (Maithili)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "बिहार मैथिली" },
+      { code: "sat", name: "संताली (Santali)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "झारखंड संताली" },
+      { code: "ks", name: "کٲشُر (Kashmiri)", hl: "en-IN", gl: "IN", ceid: "IN:en", queryExtra: "Kashmir Srinagar", rtl: true },
+      { code: "ne", name: "नेपाली (Nepali)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "नेपाल सिक्किम दार्जिलिंग" },
+      { code: "kok", name: "कोंकणी (Konkani)", hl: "mr", gl: "IN", ceid: "IN:mr", queryExtra: "गोवा कोंकणी" },
+      { code: "sd", name: "सिन्धी (Sindhi)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "सिंधी भारत" },
+      { code: "doi", name: "डोगरी (Dogri)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "जम्मू डोगरी" },
+      { code: "mni", name: "মৈতৈলোন্ (Manipuri)", hl: "en-IN", gl: "IN", ceid: "IN:en", queryExtra: "Manipur Imphal" },
+      { code: "sa", name: "संस्कृतम् (Sanskrit)", hl: "hi", gl: "IN", ceid: "IN:hi", queryExtra: "संस्कृत भारत" }
     ];
 
     const CATEGORIES = [
@@ -2560,107 +2608,182 @@
     /* =========================================================================
        6. WEATHER, LIVE AQI & 7-DAY FORECAST (OPEN-METEO)
        ========================================================================= */
+    const WEATHER_I18N = {
+      en: {
+        dashboard: "Weather Dashboard", searchPh: "Search any city (e.g., Patna, Delhi, Mumbai)...", search: "Search", gps: "Allow location access",
+        updatedNow: "Updated just now", feelsLike: "Feels like", today: "Today", visibility: "Visibility", pressure: "Pressure", aqi: "AQI", uv: "UV",
+        wind: "Wind", windSpeed: "Wind Speed", humidity: "Humidity", dewPoint: "Dew point", sunHours: "Sun hours", sunrise: "Sunrise", sunset: "Sunset",
+        largerMap: "Larger Map", hrs: "hrs", mins: "mins",
+        cond: { clear: "Clear Sky", mainlyClear: "Mainly Clear", partlyCloudy: "Partly Cloudy", overcast: "Overcast", fog: "Fog / Haze", drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Thunderstorm", fair: "Fair" },
+        lvl: { excellent: "Excellent", good: "Good", moderate: "Moderate", sensitive: "Sensitive", unhealthy: "Unhealthy", veryUnhealthy: "Very Unhealthy", low: "Low", high: "High", veryHigh: "Very High", humid: "Humid", dry: "Dry", comfortable: "Comfortable" },
+        force: ["Force: 0 (calm)", "Force: 1 (light air)", "Force: 2 (light breeze)", "Force: 3 (gentle breeze)", "Force: 4 (moderate)", "Force: 5 (fresh breeze)", "Force: 6+ (strong wind)"]
+      },
+      hi: {
+        dashboard: "मौसम डैशबोर्ड", searchPh: "शहर खोजें (जैसे पटना, दिल्ली, मुंबई)...", search: "खोजें", gps: "लोकेशन की अनुमति दें",
+        updatedNow: "अभी अपडेट हुआ", feelsLike: "महसूस तापमान", today: "आज", visibility: "दृश्यता", pressure: "वायु दाब", aqi: "वायु गुणवत्ता (AQI)", uv: "यूवी इंडेक्स",
+        wind: "हवा", windSpeed: "हवा की गति", humidity: "नमी", dewPoint: "ओस बिंदु", sunHours: "धूप के घंटे", sunrise: "सूर्योदय", sunset: "सूर्यास्त",
+        largerMap: "बड़ा मानचित्र", hrs: "घंटे", mins: "मिनट",
+        cond: { clear: "साफ़ आसमान", mainlyClear: "मुख्यतः साफ़", partlyCloudy: "आंशिक बादल", overcast: "घने बादल", fog: "कोहरा / धुंध", drizzle: "बूंदाबांदी", rain: "बारिश", snow: "बर्फ़बारी", thunder: "आंधी-तूफ़ान", fair: "सुहावना" },
+        lvl: { excellent: "उत्कृष्ट", good: "अच्छा", moderate: "मध्यम", sensitive: "संवेदनशील", unhealthy: "अस्वस्थ", veryUnhealthy: "बेहद अस्वस्थ", low: "कम", high: "अधिक", veryHigh: "बहुत अधिक", humid: "उमस भरा", dry: "शुष्क", comfortable: "आरामदायक" },
+        force: ["बल: 0 (शांत)", "बल: 1 (हल्की हवा)", "बल: 2 (मंद समीर)", "बल: 3 (हल्की बयार)", "बल: 4 (मध्यम हवा)", "बल: 5 (ताज़ा हवा)", "बल: 6+ (तेज़ हवा)"]
+      },
+      bn: {
+        dashboard: "আবহাওয়া ড্যাশবোর্ড", searchPh: "শহর খুঁজুন (যেমন কলকাতা, পাটনা, দিল্লি)...", search: "খুঁজুন", gps: "লোকেশন অনুমতি দিন",
+        updatedNow: "এইমাত্র আপডেট হয়েছে", feelsLike: "অনুভূত তাপমাত্রা", today: "আজ", visibility: "দৃশ্যমানতা", pressure: "বায়ুচাপ", aqi: "বায়ুর মান (AQI)", uv: "ইউভি সূচক",
+        wind: "বাতাস", windSpeed: "বাতাসের গতি", humidity: "আর্দ্রতা", dewPoint: "শিশিরাঙ্ক", sunHours: "সূর্যালোকের সময়", sunrise: "সূর্যোদয়", sunset: "সূর্যাস্ত",
+        largerMap: "বড় মানচিত্র", hrs: "ঘণ্টা", mins: "মিনিট",
+        cond: { clear: "পরিষ্কার আকাশ", mainlyClear: "প্রধানত পরিষ্কার", partlyCloudy: "আংশিক মেঘলা", overcast: "মেঘাচ্ছন্ন", fog: "কুয়াশা", drizzle: "গুঁড়ি গুঁড়ি বৃষ্টি", rain: "বৃষ্টি", snow: "তুষারপাত", thunder: "বজ্রবৃষ্টি", fair: "মনোরম" },
+        lvl: { excellent: "চমৎকার", good: "ভালো", moderate: "মাঝারি", sensitive: "সংবেদনশীল", unhealthy: "অস্বাস্থ্যকর", veryUnhealthy: "খুবই অস্বাস্থ্যকর", low: "কম", high: "বেশি", veryHigh: "অত্যধিক", humid: "আর্দ্র", dry: "শুষ্ক", comfortable: "আরামদায়ক" },
+        force: ["বেগ: 0 (শান্ত)", "বেগ: 1 (মৃদু বাতাস)", "বেগ: 2 (হালকা বাতাস)", "বেগ: 3 (ধীর বাতাস)", "বেগ: 4 (মাঝারি)", "বেগ: 5 (সতেজ বাতাস)", "বেগ: 6+ (প্রবল বাতাস)"]
+      },
+      mr: {
+        dashboard: "हवामान डॅशबोर्ड", searchPh: "शहर शोधा (उदा. मुंबई, पुणे, पाटणा)...", search: "शोधा", gps: "लोकेशन परवानगी द्या",
+        updatedNow: "आत्ताच अपडेट झाले", feelsLike: "जाणवणारे तापमान", today: "आज", visibility: "दृश्यमानता", pressure: "हवेचा दाब", aqi: "हवेची गुणवत्ता", uv: "यूव्ही निर्देशांक",
+        wind: "वारा", windSpeed: "वाऱ्याचा वेग", humidity: "आर्द्रता", dewPoint: "दवबिंदू", sunHours: "सूर्यप्रकाशाचे तास", sunrise: "सूर्योदय", sunset: "सूर्यास्त",
+        largerMap: "मोठा नकाशा", hrs: "तास", mins: "मिनिटे",
+        cond: { clear: "स्वच्छ आकाश", mainlyClear: "मुख्यतः स्वच्छ", partlyCloudy: "अंशतः ढगाळ", overcast: "ढगाळ", fog: "धुके", drizzle: "रिमझिम पाऊस", rain: "पाऊस", snow: "हिमवर्षाव", thunder: "वादळी पाऊस", fair: "आल्हाददायक" },
+        lvl: { excellent: "उत्कृष्ट", good: "चांगले", moderate: "मध्यम", sensitive: "संवेदनशील", unhealthy: "अस्वास्थ्यकर", veryUnhealthy: "अत्यंत अस्वास्थ्यकर", low: "कमी", high: "जास्त", veryHigh: "अतिउच्च", humid: "दमट", dry: "कोरडे", comfortable: "आरामदायी" },
+        force: ["वेग: 0 (शांत)", "वेग: 1 (मंद वारा)", "वेग: 2 (हलका वारा)", "वेग: 3 (सौम्य वारा)", "वेग: 4 (मध्यम वारा)", "वेग: 5 (ताजा वारा)", "वेग: 6+ (जोरदार वारा)"]
+      },
+      te: {
+        dashboard: "వాతావరణ డాష్‌బోర్డ్", searchPh: "నగరాన్ని వెతకండి (ఉదా. హైదరాబాద్, పాట్నా)...", search: "వెతకండి", gps: "లొకేషన్ అనుమతి",
+        updatedNow: "ఇప్పుడే అప్‌డేట్ అయింది", feelsLike: "అనిపించే ఉష్ణోగ్రత", today: "ఈరోజు", visibility: "దృశ్యమానత", pressure: "వాయు పీడనం", aqi: "గాలి నాణ్యత (AQI)", uv: "UV సూచిక",
+        wind: "గాలి", windSpeed: "గాలి వేగం", humidity: "తేమ", dewPoint: "మంచు బిందువు", sunHours: "సూర్యరశ్మి సమయం", sunrise: "సూర్యోదయం", sunset: "సూర్యాస్తమయం",
+        largerMap: "పెద్ద మ్యాప్", hrs: "గం.", mins: "ని.",
+        cond: { clear: "నిర్మలమైన ఆకాశం", mainlyClear: "ప్రధానంగా నిర్మలం", partlyCloudy: "పాక్షికంగా మేఘావృతం", overcast: "మేఘావృతం", fog: "పొగమంచు", drizzle: "జల్లులు", rain: "వర్షం", snow: "మంచు", thunder: "ఉరుములతో వర్షం", fair: "బాగుంది" },
+        lvl: { excellent: "అద్భుతం", good: "మంచిది", moderate: "మధ్యస్థం", sensitive: "సున్నితం", unhealthy: "అనారోగ్యకరం", veryUnhealthy: "చాలా అనారోగ్యకరం", low: "తక్కువ", high: "ఎక్కువ", veryHigh: "చాలా ఎక్కువ", humid: "తేమగా", dry: "పొడిగా", comfortable: "సౌకర్యవంతం" },
+        force: ["స్థాయి: 0 (నిశ్శబ్దం)", "స్థాయి: 1 (తేలికపాటి గాలి)", "స్థాయి: 2 (మందగాలి)", "స్థాయి: 3 (చల్లగాలి)", "స్థాయి: 4 (మధ్యస్థం)", "స్థాయి: 5 (బలమైన గాలి)", "స్థాయి: 6+ (తీవ్ర గాలి)"]
+      },
+      ta: {
+        dashboard: "வானிலை அறிக்கை", searchPh: "நகரத்தைத் தேடுங்கள் (எ.கா. சென்னை, பாட்னா)...", search: "தேடு", gps: "இருப்பிட அனுமதி",
+        updatedNow: "இப்போது புதுப்பிக்கப்பட்டது", feelsLike: "உணரும் வெப்பநிலை", today: "இன்று", visibility: "பார்வைத் திறன்", pressure: "காற்றழுத்தம்", aqi: "காற்றின் தரம் (AQI)", uv: "UV குறியீடு",
+        wind: "காற்று", windSpeed: "காற்றின் வேகம்", humidity: "ஈரப்பதம்", dewPoint: "பனிப்புள்ளி", sunHours: "சூரிய ஒளி நேரம்", sunrise: "சூரிய உதயம்", sunset: "சூரிய அஸ்தமனம்",
+        largerMap: "பெரிய வரைபடம்", hrs: "மணி", mins: "நிமி",
+        cond: { clear: "தெளிவான வானம்", mainlyClear: "பெரும்பாலும் தெளிவு", partlyCloudy: "பகுதி மேகமூட்டம்", overcast: "மேகமூட்டம்", fog: "பனிமூட்டம்", drizzle: "தூறல்", rain: "மழை", snow: "பனி", thunder: "இடியுடன் மழை", fair: "இனிமையானது" },
+        lvl: { excellent: "சிறப்பு", good: "நல்லது", moderate: "மிதமானது", sensitive: "உணர்திறன்", unhealthy: "ஆரோக்கியமற்றது", veryUnhealthy: "மிகவும் ஆரோக்கியமற்றது", low: "குறைவு", high: "அதிகம்", veryHigh: "மிக அதிகம்", humid: "ஈரப்பதம்", dry: "வறண்டது", comfortable: "வசதியானது" },
+        force: ["நிலை: 0 (அமைதி)", "நிலை: 1 (மென் காற்று)", "நிலை: 2 (இளங்காற்று)", "நிலை: 3 (மிதமான காற்று)", "நிலை: 4 (நடுத்தர காற்று)", "நிலை: 5 (வேகமான காற்று)", "நிலை: 6+ (பலத்த காற்று)"]
+      },
+      gu: {
+        dashboard: "હવામાન ડેશબોર્ડ", searchPh: "શહેર શોધો (દા.ત. અમદાવાદ, પટના)...", search: "શોધો", gps: "લોકેશનની મંજૂરી આપો",
+        updatedNow: "હમણાં જ અપડેટ થયું", feelsLike: "અનુભવાતું તાપમાન", today: "આજે", visibility: "દ્રશ્યતા", pressure: "હવાનું દબાણ", aqi: "હવાની ગુણવત્તા", uv: "યુવી ઇન્ડેક્સ",
+        wind: "પવન", windSpeed: "પવનની ઝડપ", humidity: "ભેજ", dewPoint: "ઝાકળ બિંદુ", sunHours: "સૂર્યપ્રકાશના કલાકો", sunrise: "સૂર્યોદય", sunset: "સૂર્યાસ્ત",
+        largerMap: "મોટો નકશો", hrs: "કલાક", mins: "મિનિટ",
+        cond: { clear: "સ્વચ્છ આકાશ", mainlyClear: "મુખ્યત્વે સ્વચ્છ", partlyCloudy: "આંશિક વાદળછાયું", overcast: "વાદળછાયું", fog: "ધુમ્મસ", drizzle: "ઝરમર વરસાદ", rain: "વરસાદ", snow: "હિમવર્ષા", thunder: "વાવાઝોડું", fair: "ખુશનુમા" },
+        lvl: { excellent: "ઉત્તમ", good: "સારું", moderate: "મધ્યમ", sensitive: "સંવેદનશીલ", unhealthy: "અસ્વસ્થ", veryUnhealthy: "ખૂબ અસ્વસ્થ", low: "ઓછું", high: "વધુ", veryHigh: "ખૂબ વધુ", humid: "ભેજવાળું", dry: "સૂકું", comfortable: "આરામદાયક" },
+        force: ["વેગ: 0 (શાંત)", "વેગ: 1 (હળવો પવન)", "વેગ: 2 (મંદ પવન)", "વેગ: 3 (સૌમ્ય પવન)", "વેગ: 4 (મધ્યમ પવન)", "વેગ: 5 (તાજો પવન)", "વેગ: 6+ (તેજ પવન)"]
+      },
+      ur: {
+        dashboard: "موسم کا ڈیش بورڈ", searchPh: "شہر تلاش کریں (مثلاً پٹنہ، دہلی، ممبئی)...", search: "تلاش کریں", gps: "لوکیشن کی اجازت دیں",
+        updatedNow: "ابھی اپ ڈیٹ ہوا", feelsLike: "محسوس درجہ حرارت", today: "آج", visibility: "حدِ نگاہ", pressure: "ہوا کا دباؤ", aqi: "ہوا کا معیار (AQI)", uv: "یو وی انڈیکس",
+        wind: "ہوا", windSpeed: "ہوا کی رفتار", humidity: "نمی", dewPoint: "نقطۂ شبنم", sunHours: "دھوپ کے گھنٹے", sunrise: "طلوعِ آفتاب", sunset: "غروبِ آفتاب",
+        largerMap: "بڑا نقشہ", hrs: "گھنٹے", mins: "منٹ",
+        cond: { clear: "صاف آسمان", mainlyClear: "زیادہ تر صاف", partlyCloudy: "جزوی ابر آلود", overcast: "ابر آلود", fog: "دھند", drizzle: "بوندا باندی", rain: "بارش", snow: "برفباری", thunder: "گرج چمک", fair: "خوشگوار" },
+        lvl: { excellent: "بہترین", good: "اچھا", moderate: "معتدل", sensitive: "حساس", unhealthy: "غیر صحت بخش", veryUnhealthy: "انتہائی غیر صحت بخش", low: "کم", high: "زیادہ", veryHigh: "بہت زیادہ", humid: "مرطوب", dry: "خشک", comfortable: "آرام دہ" },
+        force: ["شدت: 0 (پرسکون)", "شدت: 1 (ہلکی ہوا)", "شدت: 2 (بادِ نسیم)", "شدت: 3 (خوشگوار ہوا)", "شدت: 4 (معتدل ہوا)", "شدت: 5 (تازہ ہوا)", "شدت: 6+ (تیز ہوا)"]
+      },
+      kn: {
+        dashboard: "ಹವಾಮಾನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", searchPh: "ನಗರ ಹುಡುಕಿ (ಉದಾ. ಬೆಂಗಳೂರು, ಪಾಟ್ನಾ)...", search: "ಹುಡುಕಿ", gps: "ಸ್ಥಳದ ಅನುಮತಿ ನೀಡಿ",
+        updatedNow: "ಈಗಷ್ಟೇ ನವೀಕರಿಸಲಾಗಿದೆ", feelsLike: "ಅನುಭವಿಸುವ ತಾಪಮಾನ", today: "ಇಂದು", visibility: "ದೃಶ್ಯಮಾನತೆ", pressure: "ವಾಯು ಒತ್ತಡ", aqi: "ಗಾಳಿಯ ಗುಣಮಟ್ಟ", uv: "UV ಸೂಚ್ಯಂಕ",
+        wind: "ಗಾಳಿ", windSpeed: "ಗಾಳಿಯ ವೇಗ", humidity: "ತೇವಾಂಶ", dewPoint: "ಇಬ್ಬನಿ ಬಿಂದು", sunHours: "ಸೂರ್ಯನ ಬೆಳಕು", sunrise: "ಸೂರ್ಯೋದಯ", sunset: "ಸೂರ್ಯಾಸ್ತ",
+        largerMap: "ದೊಡ್ಡ ನಕ್ಷೆ", hrs: "ಗಂ.", mins: "ನಿ.",
+        cond: { clear: "ಸ್ಪಷ್ಟ ಆಕಾಶ", mainlyClear: "ಬಹುತೇಕ ಸ್ಪಷ್ಟ", partlyCloudy: "ಭಾಗಶಃ ಮೋಡ", overcast: "ಮೋಡ ಕವಿದ", fog: "ಮಂಜು", drizzle: "ತುಂತುರು ಮಳೆ", rain: "ಮಳೆ", snow: "ಹಿಮ", thunder: "ಗುಡುಗು ಸಹಿತ ಮಳೆ", fair: "ಆಹ್ಲಾದಕರ" },
+        lvl: { excellent: "ಅತ್ಯುತ್ತಮ", good: "ಉತ್ತಮ", moderate: "ಮಧ್ಯಮ", sensitive: "ಸೂಕ್ಷ್ಮ", unhealthy: "ಅನಾರೋಗ್ಯಕರ", veryUnhealthy: "ತೀರಾ ಅನಾರೋಗ್ಯಕರ", low: "ಕಡಿಮೆ", high: "ಹೆಚ್ಚು", veryHigh: "ಅತಿ ಹೆಚ್ಚು", humid: "ತೇವ", dry: "ಒಣ", comfortable: "ಆರಾಮದಾಯಕ" },
+        force: ["ವೇಗ: 0 (ಶಾಂತ)", "ವೇಗ: 1 (ಮಂದ ಗಾಳಿ)", "ವೇಗ: 2 (ಲಘು ಗಾಳಿ)", "ವೇಗ: 3 (ಸೌಮ್ಯ ಗಾಳಿ)", "ವೇಗ: 4 (ಮಧ್ಯಮ)", "ವೇಗ: 5 (ತಂಪಾದ ಗಾಳಿ)", "ವೇಗ: 6+ (ಬಲವಾದ ಗಾಳಿ)"]
+      },
+      ml: {
+        dashboard: "കാലാവസ്ഥാ ഡാഷ്‌ബോർഡ്", searchPh: "നഗരം തിരയുക (ഉദാ. കൊച്ചി, പട്ന)...", search: "തിരയുക", gps: "ലൊക്കേഷൻ അനുമതി",
+        updatedNow: "ഇപ്പോൾ അപ്‌ഡേറ്റ് ചെയ്തു", feelsLike: "അനുഭവപ്പെടുന്ന താപനില", today: "ഇന്ന്", visibility: "ദൃശ്യപരത", pressure: "മർദ്ദം", aqi: "വായു ഗുണനിലവാരം", uv: "UV സൂചിക",
+        wind: "കാറ്റ്", windSpeed: "കാറ്റിന്റെ വേഗത", humidity: "ഈർപ്പം", dewPoint: "മഞ്ഞുബിന്ദു", sunHours: "സൂര്യപ്രകാശം", sunrise: "സൂര്യോദയം", sunset: "സൂര്യാസ്തമയം",
+        largerMap: "വലിയ മാപ്പ്", hrs: "മണി", mins: "മിനി",
+        cond: { clear: "തെളിഞ്ഞ ആകാശം", mainlyClear: "മിക്കവാറും തെളിഞ്ഞത്", partlyCloudy: "ഭാഗികമായി മേഘാവൃതം", overcast: "മേഘാവൃതം", fog: "മൂടൽമഞ്ഞ്", drizzle: "ചാറ്റൽമഴ", rain: "മഴ", snow: "മഞ്ഞ്", thunder: "ഇടിമിന്നൽ", fair: "പ്രസന്നം" },
+        lvl: { excellent: "മികച്ചത്", good: "നല്ലത്", moderate: "മിതമായത്", sensitive: "സെൻസിറ്റീവ്", unhealthy: "അനാരോഗ്യകരം", veryUnhealthy: "വളരെ അനാരോഗ്യകരം", low: "കുറവ്", high: "കൂടുതൽ", veryHigh: "വളരെ കൂടുതൽ", humid: "ഈർപ്പമുള്ളത്", dry: "വരണ്ടത്", comfortable: "സുഖകരം" },
+        force: ["നില: 0 (ശാന്തം)", "നില: 1 (നേരിയ കാറ്റ്)", "നില: 2 (ഇളംകാറ്റ്)", "നില: 3 (മിതമായ കാറ്റ്)", "നില: 4 (സാധാരണ കാറ്റ്)", "നില: 5 (ശക്തമായ കാറ്റ്)", "നില: 6+ (കൊടുങ്കാറ്റ്)"]
+      },
+      pa: {
+        dashboard: "ਮੌਸਮ ਡੈਸ਼ਬੋਰਡ", searchPh: "ਸ਼ਹਿਰ ਖੋਜੋ (ਜਿਵੇਂ ਅੰਮ੍ਰਿਤਸਰ, ਪਟਨਾ, ਦਿੱਲੀ)...", search: "ਖੋਜੋ", gps: "ਲੋਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
+        updatedNow: "ਹੁਣੇ ਅੱਪਡੇਟ ਹੋਇਆ", feelsLike: "ਮਹਿਸੂਸ ਤਾਪਮਾਨ", today: "ਅੱਜ", visibility: "ਦ੍ਰਿਸ਼ਟਤਾ", pressure: "ਹਵਾ ਦਾ ਦਬਾਅ", aqi: "ਹਵਾ ਦੀ ਗੁਣਵੱਤਾ", uv: "ਯੂਵੀ ਸੂਚਕ",
+        wind: "ਹਵਾ", windSpeed: "ਹਵਾ ਦੀ ਗਤੀ", humidity: "ਨਮੀ", dewPoint: "ਤ੍ਰੇਲ ਬਿੰਦੂ", sunHours: "ਧੁੱਪ ਦੇ ਘੰਟੇ", sunrise: "ਸੂਰਜ ਚੜ੍ਹਨਾ", sunset: "ਸੂਰਜ ਡੁੱਬਣਾ",
+        largerMap: "ਵੱਡਾ ਨਕਸ਼ਾ", hrs: "ਘੰਟੇ", mins: "ਮਿੰਟ",
+        cond: { clear: "ਸਾਫ਼ ਅਸਮਾਨ", mainlyClear: "ਜ਼ਿਆਦਾਤਰ ਸਾਫ਼", partlyCloudy: "ਅੰਸ਼ਕ ਬੱਦਲ", overcast: "ਬੱਦਲਵਾਈ", fog: "ਧੁੰਦ", drizzle: "ਬੂੰਦਾਬਾਂਦੀ", rain: "ਮੀਂਹ", snow: "ਬਰਫ਼ਬਾਰੀ", thunder: "ਤੂਫ਼ਾਨ", fair: "ਸੁਹਾਵਣਾ" },
+        lvl: { excellent: "ਸ਼ਾਨਦਾਰ", good: "ਚੰਗਾ", moderate: "ਦਰਮਿਆਨਾ", sensitive: "ਸੰਵੇਦਨਸ਼ੀਲ", unhealthy: "ਗੈਰ-ਸਿਹਤਮੰਦ", veryUnhealthy: "ਬਹੁਤ ਗੈਰ-ਸਿਹਤਮੰਦ", low: "ਘੱਟ", high: "ਵੱਧ", veryHigh: "ਬਹੁਤ ਵੱਧ", humid: "ਨਮੀ ਵਾਲਾ", dry: "ਖੁਸ਼ਕ", comfortable: "ਆਰਾਮਦਾਇਕ" },
+        force: ["ਗਤੀ: 0 (ਸ਼ਾਂਤ)", "ਗਤੀ: 1 (ਹਲਕੀ ਹਵਾ)", "ਗਤੀ: 2 (ਮੱਠੀ ਹਵਾ)", "ਗਤੀ: 3 (ਸੁਹਾਵਣੀ ਹਵਾ)", "ਗਤੀ: 4 (ਦਰਮਿਆਨੀ)", "ਗਤੀ: 5 (ਤਾਜ਼ੀ ਹਵਾ)", "ਗਤੀ: 6+ (ਤੇਜ਼ ਹਵਾ)"]
+      },
+      or: {
+        dashboard: "ପାଣିପାଗ ଡ୍ୟାସବୋର୍ଡ", searchPh: "ସହର ଖୋଜନ୍ତୁ (ଯଥା: ଭୁବନେଶ୍ୱର, ପାଟନା)...", search: "ଖୋଜନ୍ତୁ", gps: "ଲୋକେସନ୍ ଅନୁମତି ଦିଅନ୍ତୁ",
+        updatedNow: "ଏବେ ଅପଡେଟ୍ ହୋଇଛି", feelsLike: "ଅନୁଭବ ତାପମାତ୍ରା", today: "ଆଜି", visibility: "ଦୃଶ୍ୟମାନତା", pressure: "ବାୟୁ ଚାପ", aqi: "ବାୟୁ ଗୁଣବତ୍ତା", uv: "UV ସୂଚକାଙ୍କ",
+        wind: "ପବନ", windSpeed: "ପବନର ବେଗ", humidity: "ଆର୍ଦ୍ରତା", dewPoint: "ଶିଶିର ବିନ୍ଦୁ", sunHours: "ସୂର୍ଯ୍ୟାଲୋକ ସମୟ", sunrise: "ସୂର୍ଯ୍ୟୋଦୟ", sunset: "ସୂର୍ଯ୍ୟାସ୍ତ",
+        largerMap: "ବଡ଼ ମାନଚିତ୍ର", hrs: "ଘଣ୍ଟା", mins: "ମିନିଟ୍",
+        cond: { clear: "ନିର୍ମଳ ଆକାଶ", mainlyClear: "ମୁଖ୍ୟତଃ ନିର୍ମଳ", partlyCloudy: "ଆଂଶିକ ମେଘୁଆ", overcast: "ମେଘୁଆ", fog: "କୁହୁଡ଼ି", drizzle: "ଝିପିଝିପି ବର୍ଷା", rain: "ବର୍ଷା", snow: "ତୁଷାରପାତ", thunder: "ଘଡ଼ଘଡ଼ି ବର୍ଷା", fair: "ସୁନ୍ଦର" },
+        lvl: { excellent: "ଅତି ଉତ୍ତମ", good: "ଭଲ", moderate: "ମଧ୍ୟମ", sensitive: "ସମ୍ବେଦନଶୀଳ", unhealthy: "ଅସ୍ୱାସ୍ଥ୍ୟକର", veryUnhealthy: "ଅତ୍ୟନ୍ତ ଅସ୍ୱାସ୍ଥ୍ୟକର", low: "କମ୍", high: "ଅଧିକ", veryHigh: "ବହୁତ ଅଧିକ", humid: "ଆର୍ଦ୍ର", dry: "ଶୁଷ୍କ", comfortable: "ଆରାମଦାୟକ" },
+        force: ["ବେଗ: 0 (ଶାନ୍ତ)", "ବେଗ: 1 (ମୃଦୁ ପବନ)", "ବେଗ: 2 (ହାଲୁକା ପବନ)", "ବେଗ: 3 (ଧୀର ପବନ)", "ବେଗ: 4 (ମଧ୍ୟମ)", "ବେଗ: 5 (ତାଜା ପବନ)", "ବେଗ: 6+ (ପ୍ରବଳ ପବନ)"]
+      },
+      as: {
+        dashboard: "বতৰৰ ডেশ্বব'ৰ্ড", searchPh: "চহৰ বিচাৰক (যেনে গুৱাহাটী, পাটনা)...", search: "বিচাৰক", gps: "অৱস্থানৰ অনুমতি দিয়ক",
+        updatedNow: "এইমাত্ৰ আপডেট হৈছে", feelsLike: "অনুভূত উষ্ণতা", today: "আজি", visibility: "দৃশ্যমানতা", pressure: "বায়ুৰ চাপ", aqi: "বায়ুৰ মান", uv: "UV সূচক",
+        wind: "বতাহ", windSpeed: "বতাহৰ গতি", humidity: "আৰ্দ্ৰতা", dewPoint: "নিয়ৰ বিন্দু", sunHours: "ৰ'দৰ সময়", sunrise: "সূৰ্যোদয়", sunset: "সূৰ্যাস্ত",
+        largerMap: "ডাঙৰ মানচিত্ৰ", hrs: "ঘণ্টা", mins: "মিনিট",
+        cond: { clear: "ফৰকাল আকাশ", mainlyClear: "প্ৰায় ফৰকাল", partlyCloudy: "আংশিক ডাৱৰীয়া", overcast: "ডাৱৰীয়া", fog: "কুঁৱলী", drizzle: "কিনকিনীয়া বৰষুণ", rain: "বৰষুণ", snow: "তুষাৰপাত", thunder: "ধুমুহা-বৰষুণ", fair: "সুন্দৰ" },
+        lvl: { excellent: "অতি উত্তম", good: "ভাল", moderate: "মধ্যমীয়া", sensitive: "সংবেদনশীল", unhealthy: "অস্বাস্থ্যকৰ", veryUnhealthy: "অতি অস্বাস্থ্যকৰ", low: "কম", high: "বেছি", veryHigh: "অতি বেছি", humid: "আৰ্দ্ৰ", dry: "শুকান", comfortable: "আৰামদায়ক" },
+        force: ["গতি: 0 (শান্ত)", "গতি: 1 (মৃদু বতাহ)", "গতি: 2 (পাতল বতাহ)", "গতি: 3 (ধীৰ বতাহ)", "গতি: 4 (মধ্যমীয়া)", "গতি: 5 (সতেজ বতাহ)", "গতি: 6+ (প্ৰবল বতাহ)"]
+      },
+      ne: {
+        dashboard: "मौसम ड्यासबोर्ड", searchPh: "शहर खोज्नुहोस् (जस्तै काठमाडौँ, पटना)...", search: "खोज्नुहोस्", gps: "लोकेसन अनुमति दिनुहोस्",
+        updatedNow: "अहिले भर्खर अपडेट भयो", feelsLike: "अनुभूति तापमान", today: "आज", visibility: "दृश्यता", pressure: "वायु चाप", aqi: "वायु गुणस्तर", uv: "UV सूचकाङ्क",
+        wind: "हावा", windSpeed: "हावाको गति", humidity: "आर्द्रता", dewPoint: "शीत बिन्दु", sunHours: "घामको समय", sunrise: "सूर्योदय", sunset: "सूर्यास्त",
+        largerMap: "ठूलो नक्सा", hrs: "घण्टा", mins: "मिनेट",
+        cond: { clear: "सफा आकाश", mainlyClear: "प्रायः सफा", partlyCloudy: "आंशिक बदली", overcast: "पूर्ण बदली", fog: "कुहिरो", drizzle: "सिमसिमे वर्षा", rain: "वर्षा", snow: "हिमपात", thunder: "मेघगर्जन", fair: "रमाइलो" },
+        lvl: { excellent: "उत्कृष्ट", good: "राम्रो", moderate: "मध्यम", sensitive: "संवेदनशील", unhealthy: "अस्वस्थकर", veryUnhealthy: "अत्यन्त अस्वस्थकर", low: "कम", high: "उच्च", veryHigh: "अति उच्च", humid: "ओसिलो", dry: "सुख्खा", comfortable: "आरामदायी" },
+        force: ["बल: 0 (शान्त)", "बल: 1 (हल्का हावा)", "बल: 2 (मन्द हावा)", "बल: 3 (सौम्य हावा)", "बल: 4 (मध्यम हावा)", "बल: 5 (ताजा हावा)", "बल: 6+ (तीव्र हावा)"]
+      }
+    };
+
+    const WEATHER_I18N_ALIAS = {
+      mai: "hi", sat: "hi", sd: "hi", doi: "hi", sa: "hi",
+      kok: "mr", ks: "ur", mni: "bn"
+    };
+
+    function getWeatherText() {
+      const code = WEATHER_I18N[state.language] ? state.language : (WEATHER_I18N_ALIAS[state.language] || "en");
+      return WEATHER_I18N[code] || WEATHER_I18N.en;
+    }
+
+    function getWeatherLocale() {
+      const langObj = getCurrentLangObj();
+      return langObj.hl || "en-IN";
+    }
+
     function getWeatherInfo(code, isDay = 1) {
       const c = Number(code);
-      if (c === 0) return { icon: isDay ? "☀️" : "🌙", label: "Clear Sky" };
-      if (c === 1) return { icon: isDay ? "🌤️" : "🌙", label: "Mainly Clear" };
-      if (c === 2) return { icon: "⛅", label: "Partly Cloudy" };
-      if (c === 3) return { icon: "☁️", label: "Overcast" };
-      if (c === 45 || c === 48) return { icon: "🌫️", label: "Fog / Haze" };
-      if ([51, 53, 55, 56, 57].includes(c)) return { icon: "🌦️", label: "Drizzle" };
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(c)) return { icon: "🌧️", label: "Rain" };
-      if ([71, 73, 75, 77, 85, 86].includes(c)) return { icon: "❄️", label: "Snow" };
-      if ([95, 96, 99].includes(c)) return { icon: "⛈️", label: "Thunderstorm" };
-      return { icon: "🌤️", label: "Fair" };
+      const t = getWeatherText().cond;
+      if (c === 0) return { icon: isDay ? "☀️" : "🌙", label: t.clear };
+      if (c === 1) return { icon: isDay ? "🌤️" : "🌙", label: t.mainlyClear };
+      if (c === 2) return { icon: "⛅", label: t.partlyCloudy };
+      if (c === 3) return { icon: "☁️", label: t.overcast };
+      if (c === 45 || c === 48) return { icon: "🌫️", label: t.fog };
+      if ([51, 53, 55, 56, 57].includes(c)) return { icon: "🌦️", label: t.drizzle };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(c)) return { icon: "🌧️", label: t.rain };
+      if ([71, 73, 75, 77, 85, 86].includes(c)) return { icon: "❄️", label: t.snow };
+      if ([95, 96, 99].includes(c)) return { icon: "⛈️", label: t.thunder };
+      return { icon: "🌤️", label: t.fair };
     }
 
     function getAqiStatus(aqi) {
-      if (aqi <= 50) return { text: "Good", color: "#16a34a" };
-      if (aqi <= 100) return { text: "Moderate", color: "#ca8a04" };
-      if (aqi <= 150) return { text: "Sensitive", color: "#ea580c" };
-      if (aqi <= 200) return { text: "Unhealthy", color: "#dc2626" };
-      return { text: "Very Unhealthy", color: "#9333ea" };
+      const l = getWeatherText().lvl;
+      if (aqi <= 50) return { text: l.good, color: "#16a34a" };
+      if (aqi <= 100) return { text: l.moderate, color: "#ca8a04" };
+      if (aqi <= 150) return { text: l.sensitive, color: "#ea580c" };
+      if (aqi <= 200) return { text: l.unhealthy, color: "#dc2626" };
+      return { text: l.veryUnhealthy, color: "#9333ea" };
     }
 
     function formatClockTime(isoStr) {
       if (!isoStr) return "—";
       const d = new Date(isoStr);
       if (isNaN(d.getTime())) return "—";
-      return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    async function fetchWeatherAndAqi(cityName = state.city, lat = state.lat, lon = state.lon) {
       try {
-        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,surface_pressure,visibility,weather_code,is_day,precipitation&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=7`;
-        const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10,ozone`;
-        const [wRes, aRes] = await Promise.all([fetch(wUrl), fetch(aUrl)]);
-        const wJson = await wRes.json();
-        const aJson = await aRes.json();
-
-        const cur = wJson.current || {};
-        const temp = Math.round(cur.temperature_2m ?? 22);
-        const feelsLike = Math.round(cur.apparent_temperature ?? temp);
-        const hum = Math.round(cur.relative_humidity_2m ?? 55);
-        const dewPoint = Math.round(cur.dew_point_2m ?? Math.max(0, temp - ((100 - hum) / 5)));
-        const wind = Math.round(cur.wind_speed_10m ?? 6);
-        const windDir = Math.round(cur.wind_direction_10m ?? 120);
-        const pressure = Math.round(cur.surface_pressure ?? 1013);
-        const visibilityKm = cur.visibility != null ? Number((cur.visibility / 1000).toFixed(1)) : 6.0;
-        const precip = cur.precipitation ?? 0;
-        const weatherCode = cur.weather_code ?? 1;
-        const isDay = cur.is_day ?? 1;
-        const info = getWeatherInfo(weatherCode, isDay);
-
-        const aqi = Math.round(aJson.current?.us_aqi ?? 90);
-        const pm25 = aJson.current?.pm2_5 ?? "—";
-        const pm10 = aJson.current?.pm10 ?? "—";
-        const ozone = aJson.current?.ozone ?? "—";
-
-        const hourlyByDay = {};
-        if (wJson.hourly && Array.isArray(wJson.hourly.time)) {
-          for (let i = 0; i < wJson.hourly.time.length; i++) {
-            const iso = wJson.hourly.time[i];
-            const dayKey = iso.slice(0, 10);
-            if (!hourlyByDay[dayKey]) hourlyByDay[dayKey] = [];
-            hourlyByDay[dayKey].push({
-              time: iso,
-              hour: Number(iso.slice(11, 13)),
-              temp: Math.round(wJson.hourly.temperature_2m[i]),
-              code: wJson.hourly.weather_code[i],
-              rain: wJson.hourly.precipitation_probability?.[i] ?? 0
-            });
-          }
-        }
-
-        state.weatherData = {
-          city: cityName,
-          lat,
-          lon,
-          updatedAt: new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }),
-          temp,
-          feelsLike,
-          hum,
-          dewPoint,
-          wind,
-          windDir,
-          pressure,
-          visibilityKm,
-          precip,
-          weatherCode,
-          isDay,
-          condition: info.label,
-          icon: info.icon,
-          aqi,
-          pm25,
-          pm10,
-          ozone,
-          hourlyByDay,
-          daily: wJson.daily
-        };
-        weatherBtn.textContent = `${info.icon} ${cityName} ${temp}°C · 💧 ${hum}% · 💨 ${wind} km/h · 🌫️ AQI ${aqi}`;
-        if (state.activeTab === "weather") renderWeatherPage();
+        return d.toLocaleTimeString(getWeatherLocale(), { hour: "2-digit", minute: "2-digit" });
       } catch (e) {
-        weatherBtn.textContent = `📍 ${cityName}`;
+        return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
       }
     }
 
@@ -2670,13 +2793,14 @@
     }
 
     function getBeaufortText(kmh) {
-      if (kmh < 2) return "Force: 0 (calm)";
-      if (kmh < 6) return "Force: 1 (light air)";
-      if (kmh < 12) return "Force: 2 (light breeze)";
-      if (kmh < 20) return "Force: 3 (gentle breeze)";
-      if (kmh < 29) return "Force: 4 (moderate)";
-      if (kmh < 39) return "Force: 5 (fresh breeze)";
-      return "Force: 6+ (strong wind)";
+      const f = getWeatherText().force;
+      if (kmh < 2) return f[0];
+      if (kmh < 6) return f[1];
+      if (kmh < 12) return f[2];
+      if (kmh < 20) return f[3];
+      if (kmh < 29) return f[4];
+      if (kmh < 39) return f[5];
+      return f[6];
     }
 
     function buildHourlyTempChartSvg(points) {
@@ -2739,12 +2863,14 @@
     }
 
     function renderWeatherPage() {
-      feedTitleEl.textContent = `🌤️ Weather Dashboard • ${state.city}`;
+      const t = getWeatherText();
+      const loc = getWeatherLocale();
+      feedTitleEl.textContent = `🌤️ ${t.dashboard} • ${state.city}`;
       newsGridEl.innerHTML = "";
       const w = state.weatherData;
 
       if (!w) {
-        dynamicHubContainerEl.innerHTML = `<div class="hub-panel" style="text-align:center;padding:28px;">Loading full 7-day weather &amp; air quality for <strong>${escapeHtml(state.city)}</strong>...</div>`;
+        dynamicHubContainerEl.innerHTML = `<div class="hub-panel" style="text-align:center;padding:28px;">${escapeHtml(t.dashboard)} — <strong>${escapeHtml(state.city)}</strong>...</div>`;
         fetchWeatherAndAqi();
         return;
       }
@@ -2753,19 +2879,21 @@
       const selectedDateKey = w.daily?.time?.[dayIdx];
       const dayMax = fmtTemp(w.daily?.temperature_2m_max?.[dayIdx] ?? w.temp);
       const dayMin = fmtTemp(w.daily?.temperature_2m_min?.[dayIdx] ?? w.temp);
+      const curInfo = getWeatherInfo(w.weatherCode, w.isDay);
       const aqiInfo = getAqiStatus(w.aqi);
       const uvNum = w.daily?.uv_index_max?.[dayIdx] != null ? Number(w.daily.uv_index_max[dayIdx]) : 3;
-      const uvLabel = uvNum >= 8 ? "Very High" : uvNum >= 6 ? "High" : uvNum >= 3 ? "Moderate" : "Low";
-      const visLabel = w.visibilityKm >= 8 ? "Excellent" : w.visibilityKm >= 4 ? "Good" : w.visibilityKm >= 2 ? "Moderate" : "Low";
+      const uvLabel = uvNum >= 8 ? t.lvl.veryHigh : uvNum >= 6 ? t.lvl.high : uvNum >= 3 ? t.lvl.moderate : t.lvl.low;
+      const visLabel = w.visibilityKm >= 8 ? t.lvl.excellent : w.visibilityKm >= 4 ? t.lvl.good : w.visibilityKm >= 2 ? t.lvl.moderate : t.lvl.low;
+      const humLabel = w.hum > 70 ? t.lvl.humid : w.hum < 35 ? t.lvl.dry : t.lvl.comfortable;
 
       const srIso = w.daily?.sunrise?.[dayIdx];
       const ssIso = w.daily?.sunset?.[dayIdx];
       const sunrise = formatClockTime(srIso);
       const sunset = formatClockTime(ssIso);
-      let daylightStr = "10hrs 30mins";
+      let daylightStr = `10 ${t.hrs} 30 ${t.mins}`;
       if (srIso && ssIso) {
         const mins = Math.max(0, Math.round((new Date(ssIso) - new Date(srIso)) / 60000));
-        daylightStr = `${Math.floor(mins / 60)}hrs ${mins % 60}mins`;
+        daylightStr = `${Math.floor(mins / 60)} ${t.hrs} ${mins % 60} ${t.mins}`;
       }
 
       const aqiDash = Math.min(100, Math.round((w.aqi / 300) * 100));
@@ -2778,13 +2906,17 @@
 
       const daysStripHtml = (w.daily?.time || []).map((dt, idx) => {
         const dObj = new Date(dt);
-        const label = idx === 0 ? "Today" : dObj.toLocaleDateString("en-IN", { weekday: "short", day: "numeric" });
+        let label = t.today;
+        if (idx !== 0) {
+          try { label = dObj.toLocaleDateString(loc, { weekday: "short", day: "numeric" }); }
+          catch (e) { label = dObj.toLocaleDateString("en-IN", { weekday: "short", day: "numeric" }); }
+        }
         const dInfo = getWeatherInfo(w.daily.weather_code?.[idx], 1);
         const mx = fmtTemp(w.daily.temperature_2m_max[idx]);
         const mn = fmtTemp(w.daily.temperature_2m_min[idx]);
         return `
           <button type="button" class="wb-day-tab ${idx === dayIdx ? "active" : ""}" data-wday="${idx}">
-            <span style="font-size:0.74rem;font-weight:${idx === dayIdx ? "800" : "600"};">${label}</span>
+            <span style="font-size:0.74rem;font-weight:${idx === dayIdx ? "800" : "600"};">${escapeHtml(label)}</span>
             <span style="font-size:1.35rem;line-height:1;">${dInfo.icon}</span>
             <span style="font-size:0.74rem;font-weight:700;">${mx}° <span style="color:var(--text-muted);font-weight:500;">${mn}°</span></span>
           </button>
@@ -2803,9 +2935,9 @@
         <div class="weather-page">
           <div class="hub-panel" style="margin-bottom:0;padding:12px 14px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <input type="text" id="weatherPageCityInput" class="modal-input" style="flex:1;min-width:160px;" placeholder="Search any city (e.g., Patna, Delhi, Mumbai)..." value="${escapeHtml(state.city)}" />
-              <button type="button" class="pill-btn primary" id="weatherPageSearchBtn">Search</button>
-              <button type="button" class="pill-btn" id="weatherPageGpsBtn" title="Use your current GPS location">🎯 Allow location access</button>
+              <input type="text" id="weatherPageCityInput" class="modal-input" style="flex:1;min-width:160px;" placeholder="${escapeHtml(t.searchPh)}" value="${escapeHtml(state.city)}" />
+              <button type="button" class="pill-btn primary" id="weatherPageSearchBtn">${escapeHtml(t.search)}</button>
+              <button type="button" class="pill-btn" id="weatherPageGpsBtn" title="Use your current GPS location">🎯 ${escapeHtml(t.gps)}</button>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
               ${["Patna", "New Delhi", "Mumbai", "Bengaluru", "Kolkata", "Hyderabad", "Jaipur", "Pune"].map((c) => `<button type="button" class="trend-chip wp-quick-city" data-city="${c}">${c}</button>`).join("")}
@@ -2817,7 +2949,7 @@
               <div class="wb-header-row">
                 <div>
                   <div style="font-size:0.96rem;font-weight:800;">${escapeHtml(w.city)} &nbsp;<span style="font-weight:600;color:var(--text-muted);">${w.updatedAt}</span></div>
-                  <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">Updated just now • Feels like ${fmtTemp(w.feelsLike)}°${state.tempUnit}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(t.updatedNow)} • ${escapeHtml(t.feelsLike)} ${fmtTemp(w.feelsLike)}°${state.tempUnit}</div>
                 </div>
                 <div class="unit-toggle" role="group" aria-label="Temperature Unit">
                   <button type="button" class="unit-btn ${state.tempUnit === "F" ? "active" : ""}" data-unit="F">°F</button>
@@ -2826,10 +2958,10 @@
               </div>
 
               <div class="wb-current-row">
-                <span style="font-size:3rem;line-height:1;">${w.icon}</span>
+                <span style="font-size:3rem;line-height:1;">${curInfo.icon}</span>
                 <div class="wb-temp-huge">${fmtTemp(w.temp)}°<span style="font-size:1.4rem;vertical-align:top;">${state.tempUnit}</span></div>
                 <div>
-                  <div style="font-size:1rem;font-weight:800;">${escapeHtml(w.condition)}</div>
+                  <div style="font-size:1rem;font-weight:800;">${escapeHtml(curInfo.label)}</div>
                   <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-top:2px;">H ${dayMax}° &nbsp; L ${dayMin}°</div>
                 </div>
               </div>
@@ -2842,9 +2974,9 @@
             <div class="wb-card wb-metrics-stack">
               <div class="wb-metric-row">
                 <div>
-                  <div class="wb-metric-label">Visibility</div>
+                  <div class="wb-metric-label">${escapeHtml(t.visibility)}</div>
                   <div class="wb-metric-val">${w.visibilityKm} <span style="font-size:0.76rem;font-weight:600;">km</span></div>
-                  <div class="wb-metric-sub">${visLabel}</div>
+                  <div class="wb-metric-sub">${escapeHtml(visLabel)}</div>
                 </div>
                 <svg width="52" height="36" viewBox="0 0 52 36" aria-hidden="true">
                   <rect x="14" y="4" width="24" height="5" rx="2.5" fill="#22c55e" opacity="${w.visibilityKm >= 6 ? 1 : 0.25}"/>
@@ -2856,7 +2988,7 @@
 
               <div class="wb-metric-row">
                 <div>
-                  <div class="wb-metric-label">Pressure</div>
+                  <div class="wb-metric-label">${escapeHtml(t.pressure)}</div>
                   <div class="wb-metric-val">${w.pressure} <span style="font-size:0.74rem;font-weight:600;">mb</span></div>
                 </div>
                 <svg width="56" height="24" viewBox="0 0 56 24" aria-hidden="true">
@@ -2867,9 +2999,9 @@
 
               <div class="wb-metric-row">
                 <div>
-                  <div class="wb-metric-label">AQI</div>
+                  <div class="wb-metric-label">${escapeHtml(t.aqi)}</div>
                   <div class="wb-metric-val">${w.aqi}</div>
-                  <div class="wb-metric-sub" style="color:${aqiInfo.color};">${aqiInfo.text}</div>
+                  <div class="wb-metric-sub" style="color:${aqiInfo.color};">${escapeHtml(aqiInfo.text)}</div>
                 </div>
                 <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
                   <circle cx="23" cy="23" r="17" fill="none" stroke="var(--surface-2)" stroke-width="5"/>
@@ -2879,9 +3011,9 @@
 
               <div class="wb-metric-row">
                 <div>
-                  <div class="wb-metric-label">UV</div>
+                  <div class="wb-metric-label">${escapeHtml(t.uv)}</div>
                   <div class="wb-metric-val">${uvNum.toFixed(0)}</div>
-                  <div class="wb-metric-sub">${uvLabel}</div>
+                  <div class="wb-metric-sub">${escapeHtml(uvLabel)}</div>
                 </div>
                 <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
                   <defs>
@@ -2898,7 +3030,7 @@
             </div>
 
             <div class="wb-card">
-              <div class="wb-card-title"><span>Wind</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
+              <div class="wb-card-title"><span>${escapeHtml(t.wind)}</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
               <div class="wb-compass-row">
                 <svg width="82" height="82" viewBox="0 0 82 82" aria-label="Wind direction compass">
                   <circle cx="41" cy="41" r="32" fill="none" stroke="var(--border)" stroke-width="4"/>
@@ -2912,33 +3044,33 @@
                 </svg>
                 <div style="text-align:right;">
                   <div style="font-size:1.35rem;font-weight:800;">${w.wind} <span style="font-size:0.78rem;font-weight:600;">km/h</span></div>
-                  <div style="font-size:0.74rem;color:var(--text-muted);">Wind Speed</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(t.windSpeed)}</div>
                 </div>
               </div>
-              <div style="font-size:0.78rem;font-weight:700;color:var(--text);">${getBeaufortText(w.wind)}</div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text);">${escapeHtml(getBeaufortText(w.wind))}</div>
             </div>
 
             <div class="wb-card wb-map-card">
               <iframe class="wb-map-frame" src="${mapEmbedUrl}" loading="lazy" title="Weather Location Map"></iframe>
-              <a class="wb-map-btn" href="${mapFullUrl}" target="_blank" rel="noopener noreferrer">🗺️ Larger Map</a>
+              <a class="wb-map-btn" href="${mapFullUrl}" target="_blank" rel="noopener noreferrer">🗺️ ${escapeHtml(t.largerMap)}</a>
             </div>
 
             <div class="wb-card">
-              <div class="wb-card-title"><span>Humidity</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
+              <div class="wb-card-title"><span>${escapeHtml(t.humidity)}</span><span style="color:var(--text-muted);font-size:0.8rem;">›</span></div>
               <div class="wb-humidity-row">
                 <div class="wb-hum-bars">${humBarsHtml}</div>
                 <div style="text-align:right;">
                   <div style="font-size:1.35rem;font-weight:800;">${w.hum}%</div>
-                  <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">${w.hum > 70 ? "Humid" : w.hum < 35 ? "Dry" : "Comfortable"}</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">${escapeHtml(humLabel)}</div>
                   <div style="font-size:1rem;font-weight:800;">${fmtTemp(w.dewPoint)}°</div>
-                  <div style="font-size:0.72rem;color:var(--text-muted);">Dew point</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(t.dewPoint)}</div>
                 </div>
               </div>
               <div style="font-size:0.78rem;font-weight:700;color:var(--text);">PM2.5: ${w.pm25} • PM10: ${w.pm10}</div>
             </div>
 
             <div class="wb-card">
-              <div class="wb-card-title"><span>Sun hours</span></div>
+              <div class="wb-card-title"><span>${escapeHtml(t.sunHours)}</span></div>
               <div style="text-align:center;">
                 <svg viewBox="0 0 180 78" style="width:100%;max-width:190px;height:auto;" aria-label="Sun hours arc">
                   <defs>
@@ -2954,11 +3086,11 @@
                   <circle cx="54" cy="44" r="4" fill="var(--surface)" stroke="#f97316" stroke-width="2.5"/>
                   <circle cx="126" cy="44" r="4" fill="var(--surface)" stroke="#9333ea" stroke-width="2.5"/>
                 </svg>
-                <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:-6px;">${daylightStr}</div>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:-6px;">${escapeHtml(daylightStr)}</div>
               </div>
               <div class="wb-sun-times">
-                <div><strong>${sunrise}</strong><div style="font-size:0.7rem;color:var(--text-muted);">Sunrise</div></div>
-                <div style="text-align:right;"><strong>${sunset}</strong><div style="font-size:0.7rem;color:var(--text-muted);">Sunset</div></div>
+                <div><strong>${sunrise}</strong><div style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(t.sunrise)}</div></div>
+                <div style="text-align:right;"><strong>${sunset}</strong><div style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(t.sunset)}</div></div>
               </div>
             </div>
           </div>
@@ -3000,6 +3132,87 @@
           () => showToast("Location permission denied.")
         );
       });
+    }
+
+    async function fetchWeatherAndAqi(cityName = state.city, lat = state.lat, lon = state.lon) {
+      try {
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,visibility,dew_point_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=7`;
+        const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5&timezone=auto`;
+
+        const [wRes, aqRes] = await Promise.all([
+          fetch(weatherUrl),
+          fetch(aqiUrl).catch(() => null)
+        ]);
+        if (!wRes.ok) throw new Error("Weather request failed");
+        const wJson = await wRes.json();
+        const aqJson = aqRes && aqRes.ok ? await aqRes.json() : null;
+
+        const cur = wJson.current || {};
+        const temp = Math.round(cur.temperature_2m ?? 22);
+        const feelsLike = Math.round(cur.apparent_temperature ?? temp);
+        const hum = Math.round(cur.relative_humidity_2m ?? 55);
+        const wind = Math.round(cur.wind_speed_10m ?? 6);
+        const windDir = Math.round(cur.wind_direction_10m ?? 90);
+        const pressure = Math.round(cur.surface_pressure ?? 1013);
+        const weatherCode = cur.weather_code ?? 1;
+        const isDay = cur.is_day ?? 1;
+
+        const hTimes = wJson.hourly?.time || [];
+        const hTemps = wJson.hourly?.temperature_2m || [];
+        const curHrIdx = Math.min(new Date().getHours(), Math.max(0, hTimes.length - 1));
+        const visMeters = wJson.hourly?.visibility?.[curHrIdx] ?? 8000;
+        const visibilityKm = Number((visMeters / 1000).toFixed(1));
+        const dewPoint = Math.round(wJson.hourly?.dew_point_2m?.[curHrIdx] ?? (temp - 5));
+
+        const hourlyByDay = {};
+        hTimes.forEach((iso, idx) => {
+          const [dateKey, timePart] = String(iso).split("T");
+          if (!dateKey || !timePart) return;
+          const hr = parseInt(timePart.slice(0, 2), 10);
+          if (!hourlyByDay[dateKey]) hourlyByDay[dateKey] = [];
+          hourlyByDay[dateKey].push({ hour: hr, temp: hTemps[idx] });
+        });
+
+        const aqCur = aqJson?.current || {};
+        const aqi = Math.round(aqCur.us_aqi ?? 85);
+        const pm25 = aqCur.pm2_5 != null ? Number(aqCur.pm2_5).toFixed(1) : "—";
+        const pm10 = aqCur.pm10 != null ? Number(aqCur.pm10).toFixed(1) : "—";
+
+        let updatedAt;
+        try {
+          updatedAt = new Date().toLocaleTimeString(getWeatherLocale(), { hour: "2-digit", minute: "2-digit" });
+        } catch (e) {
+          updatedAt = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+        }
+
+        state.weatherData = {
+          city: cityName,
+          lat,
+          lon,
+          temp,
+          feelsLike,
+          hum,
+          wind,
+          windDir,
+          pressure,
+          weatherCode,
+          isDay,
+          visibilityKm,
+          dewPoint,
+          aqi,
+          pm25,
+          pm10,
+          daily: wJson.daily || null,
+          hourlyByDay,
+          updatedAt
+        };
+
+        const info = getWeatherInfo(weatherCode, isDay);
+        weatherBtn.textContent = `${info.icon} ${cityName} ${temp}°C • 💧 ${hum}% • 💨 ${wind} km/h • 🌫️ AQI ${aqi}`;
+        if (state.activeTab === "weather") renderWeatherPage();
+      } catch (e) {
+        weatherBtn.textContent = `🌤️ ${cityName}`;
+      }
     }
 
     async function searchCityAndApply(cityQuery) {
@@ -3070,7 +3283,7 @@
     }
 
     /* =========================================================================
-       7. LIVE NEWS FETCHING (REAL-PHOTO RSS + GOOGLE NEWS FALLBACK + WIKI ENRICH)
+       7. LIVE NEWS FETCHING (MULTI-ENGINE RSS + REGIONAL FEEDS + WIKI ENRICH)
        ========================================================================= */
     function buildGoogleFallbackRssUrl() {
       const lang = getCurrentLangObj();
@@ -3159,11 +3372,65 @@
       }
     }
 
+    function parseRssXmlToJson(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, "text/xml");
+      if (doc.querySelector("parsererror")) throw new Error("Invalid XML");
+      const feedTitle = doc.querySelector("channel > title")?.textContent?.trim() || "Newsora Wire";
+      const nodes = Array.from(doc.querySelectorAll("item, entry")).slice(0, 20);
+      if (!nodes.length) throw new Error("Empty RSS");
+      const items = nodes.map((node) => {
+        const title = node.querySelector("title")?.textContent?.trim() || "";
+        let link = node.querySelector("link")?.textContent?.trim() || "";
+        if (!link) link = node.querySelector("link")?.getAttribute("href") || "";
+        const pubDate = node.querySelector("pubDate, published, updated")?.textContent?.trim() || "";
+        const description = node.querySelector("description, summary, content")?.textContent || "";
+        const author = node.querySelector("source, author, creator")?.textContent?.trim() || "";
+        let thumb = "";
+        const enc = node.querySelector("enclosure");
+        if (enc && enc.getAttribute("url")) thumb = enc.getAttribute("url");
+        if (!thumb) {
+          const allEls = node.getElementsByTagName("*");
+          for (const el of allEls) {
+            const tag = el.localName || el.tagName || "";
+            if ((tag === "thumbnail" || tag === "content") && el.getAttribute("url")) {
+              thumb = el.getAttribute("url");
+              break;
+            }
+          }
+        }
+        return { title, link, pubDate, description, author, thumbnail: thumb, enclosure: thumb ? { link: thumb } : null };
+      }).filter((it) => it.title && it.link);
+      if (!items.length) throw new Error("No RSS items");
+      return { status: "ok", feed: { title: feedTitle }, items };
+    }
+
     async function fetchRssViaProxy(rssUrl, force = false) {
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-      const res = await fetch(apiUrl, { cache: force ? "no-store" : "default" });
-      if (!res.ok) throw new Error("RSS fetch failed");
-      return res.json();
+      const cacheOpt = force ? "no-store" : "default";
+
+      // Engine 1: RSS2JSON (fast JSON)
+      try {
+        const r1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, { cache: cacheOpt });
+        if (r1.ok) {
+          const j1 = await r1.json();
+          if (j1 && j1.status === "ok" && Array.isArray(j1.items) && j1.items.length) return j1;
+        }
+      } catch (e) {}
+
+      // Engine 2: AllOrigins raw XML -> native DOMParser
+      try {
+        const r2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, { cache: cacheOpt });
+        if (r2.ok) {
+          const xml2 = await r2.text();
+          return parseRssXmlToJson(xml2);
+        }
+      } catch (e) {}
+
+      // Engine 3: CorsProxy.io raw XML -> native DOMParser
+      const r3 = await fetch(`https://corsproxy.io/?${encodeURIComponent(rssUrl)}`, { cache: cacheOpt });
+      if (!r3.ok) throw new Error("All RSS engines failed");
+      const xml3 = await r3.text();
+      return parseRssXmlToJson(xml3);
     }
 
     async function fetchNews(force = false) {
@@ -3197,7 +3464,7 @@
           : `${catObj.id === "all" ? "Top Headlines" : catObj.label} • ${langObj.name.split(" ")[0]}`;
 
       const rssUrl = buildRssUrl();
-      const cacheKey = `${rssUrl}`;
+      const cacheKey = `${state.language}|${rssUrl}`;
       if (!force) {
         const cached = safeParse(STORAGE_KEYS.cache, {});
         if (cached[cacheKey] && cached[cacheKey].items?.length) {
@@ -3212,60 +3479,60 @@
         renderSkeletons();
       }
 
-      try {
-        let activeUrl = rssUrl;
-        let data = await fetchRssViaProxy(activeUrl, force);
-        if (data.status !== "ok" || !Array.isArray(data.items) || !data.items.length) {
-          const fallbackUrl = buildGoogleFallbackRssUrl();
-          if (fallbackUrl !== activeUrl) {
-            activeUrl = fallbackUrl;
-            data = await fetchRssViaProxy(activeUrl, force);
-          }
-        }
+      const candidateUrls = [rssUrl];
+      const googleUrl = buildGoogleFallbackRssUrl();
+      if (googleUrl && !candidateUrls.includes(googleUrl)) candidateUrls.push(googleUrl);
+      const langHeadlinesUrl = `https://news.google.com/rss?hl=${langObj.hl}&gl=${langObj.gl}&ceid=${langObj.ceid}`;
+      if (!candidateUrls.includes(langHeadlinesUrl)) candidateUrls.push(langHeadlinesUrl);
 
-        if (data.status === "ok" && Array.isArray(data.items) && data.items.length) {
-          const feedSourceName = data.feed?.title ? data.feed.title.split("|")[0].split("-")[0].trim() : "Newsora Wire";
-          const parsed = data.items.slice(0, 19).map((item, i) => {
-            const parts = String(item.title || "").split(" - ");
-            const source = (activeUrl.includes("news.google.com") && parts.length > 1) ? parts.pop().trim() : (item.author || feedSourceName);
-            const cleanTitle = (activeUrl.includes("news.google.com") ? parts.join(" - ").trim() : item.title) || item.title;
-            const realImg = extractRealImage(item);
-            return {
-              title: cleanTitle,
-              source,
-              link: item.link,
-              pubDate: item.pubDate,
-              description: cleanDescription(item.description, cleanTitle, source),
-              image: realImg || FALLBACK_PHOTOS[i % FALLBACK_PHOTOS.length],
-              hasRealImage: Boolean(realImg),
-              category: state.activeCategory
-            };
-          });
-          state.articles = parsed;
-          const allCache = safeParse(STORAGE_KEYS.cache, {});
-          allCache[cacheKey] = { ts: Date.now(), items: parsed };
-          localStorage.setItem(STORAGE_KEYS.cache, JSON.stringify(allCache));
-          lastUpdatedTextEl.textContent = `Updated ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
-          renderNewsGrid(state.articles);
-          renderTopFiveBottom(state.articles);
-          renderBreakingTicker(state.articles);
-          enrichMissingImages(state.articles);
-          if (force) showToast("Headlines updated ✅");
-        } else if (state.articles.length) {
-          renderNewsGrid(state.articles);
-          renderTopFiveBottom(state.articles);
-          if (force) showToast("Showing latest available headlines");
-        } else {
-          newsGridEl.innerHTML = `<div class="hub-panel" style="grid-column:1/-1;text-align:center;">No stories found right now. Try refreshing or switching category!</div>`;
-        }
-      } catch (e) {
-        if (state.articles.length) {
-          renderNewsGrid(state.articles);
-          renderTopFiveBottom(state.articles);
-          if (force) showToast("Could not reach live feed — showing saved headlines");
-        } else {
-          newsGridEl.innerHTML = `<div class="hub-panel" style="grid-column:1/-1;text-align:center;">Unable to load live feed right now. Check your connection and tap Refresh.</div>`;
-        }
+      let data = null;
+      let activeUrl = rssUrl;
+
+      for (const url of candidateUrls) {
+        try {
+          const result = await fetchRssViaProxy(url, force);
+          if (result && result.status === "ok" && Array.isArray(result.items) && result.items.length) {
+            data = result;
+            activeUrl = url;
+            break;
+          }
+        } catch (e) {}
+      }
+
+      if (data && data.items.length) {
+        const feedSourceName = data.feed?.title ? data.feed.title.split("|")[0].split("-")[0].trim() : "Newsora Wire";
+        const parsed = data.items.slice(0, 19).map((item, i) => {
+          const parts = String(item.title || "").split(" - ");
+          const source = (activeUrl.includes("news.google.com") && parts.length > 1) ? parts.pop().trim() : (item.author || feedSourceName);
+          const cleanTitle = (activeUrl.includes("news.google.com") ? parts.join(" - ").trim() : item.title) || item.title;
+          const realImg = extractRealImage(item);
+          return {
+            title: cleanTitle,
+            source,
+            link: item.link,
+            pubDate: item.pubDate,
+            description: cleanDescription(item.description, cleanTitle, source),
+            image: realImg || FALLBACK_PHOTOS[i % FALLBACK_PHOTOS.length],
+            hasRealImage: Boolean(realImg),
+            category: state.activeCategory
+          };
+        });
+        state.articles = parsed;
+        const allCache = safeParse(STORAGE_KEYS.cache, {});
+        allCache[cacheKey] = { ts: Date.now(), items: parsed };
+        localStorage.setItem(STORAGE_KEYS.cache, JSON.stringify(allCache));
+        lastUpdatedTextEl.textContent = `Updated ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
+        renderNewsGrid(state.articles);
+        renderTopFiveBottom(state.articles);
+        renderBreakingTicker(state.articles);
+        enrichMissingImages(state.articles);
+        if (force) showToast(`${langObj.name.split(" ")[0]} headlines updated ✅`);
+      } else if (state.articles.length) {
+        renderNewsGrid(state.articles);
+        renderTopFiveBottom(state.articles);
+        if (force) showToast("Showing latest cached headlines");
+      } else {
+        newsGridEl.innerHTML = `<div class="hub-panel" style="grid-column:1/-1;text-align:center;">Unable to load live feed for <strong>${escapeHtml(langObj.name)}</strong> right now. Tap Refresh to try again.</div>`;
       }
     }
 
@@ -4276,12 +4543,14 @@
       languageGridEl.querySelectorAll(".choice-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.language = btn.dataset.lang;
+          state.articles = [];
           localStorage.setItem(STORAGE_KEYS.lang, state.language);
           const obj = getCurrentLangObj();
           languageBtn.textContent = `🌐 ${obj.name.split(" ")[0]} ▾`;
           document.documentElement.dir = obj.rtl ? "rtl" : "ltr";
           renderLanguageGrid();
           closeModal(languageModal);
+          showToast(`Loading ${obj.name.split(" ")[0]} headlines...`);
           fetchNews(true);
         });
       });
